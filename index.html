@@ -1,0 +1,3633 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLAT AUDIO QUEST</title>
+
+  <!-- Google Fonts: Condensed Display, Modern UI Sans, and Traditional Arabic RTL -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bebas+Neue&family=Noto+Naskh+Arabic:wght@500;700&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- React & ReactDOM -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+  <!-- Babel for JSX compilation in browser -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Bebas Neue"', '"Oswald"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            arabic: ['"Amiri"', '"Noto Naskh Arabic"', 'serif'],
+          },
+          colors: {
+            glassPrimary: '#F47B35',
+            glassSecondary: '#FFB477',
+            glassAccent: '#EFAE45',
+            glassChampagne: '#FFE0B8',
+            glassIvory: '#FFF2E3',
+            glassCream: '#FFF2E3',
+            glassEspresso: '#3D281D',
+
+            clayPrimary: '#C87950',
+            claySecondary: '#E6A17D',
+            claySand: '#D9B99B',
+            clayCream: '#F6EBDD',
+            clayCocoa: '#80614D',
+            clayGold: '#E4B94F',
+
+            clearIce: '#DDEFF5',
+            clearCrystal: '#F8FCFF',
+            clearSilver: '#DCE4E8',
+            clearArctic: '#9ECBD9',
+            clearSlate: '#647E8C',
+
+            powerGreen: '#39FF88',
+            powerEmerald: '#00C878',
+            powerDeepGreen: '#063D2E',
+            powerRed: '#FF4545',
+            powerCrimson: '#D7263D',
+            powerDeepRed: '#5C1020',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       BASE & JOTFORM TRANSPARENT EMBED RULES
+       ===================================================================== */
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100svh;
+      overflow-x: hidden;
+      background: transparent !important;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    /* =====================================================================
+       THEME 1: GLASS (SUNSET ORANGE EXTREME GLASSMORPHISM - TRANSPARENT ROOT)
+       Palette:
+       - Bright Tangerine: #FF963D
+       - Sunset Orange: #F47B35
+       - Soft Apricot: #FFB477
+       - Golden Amber: #EFAE45
+       - Champagne: #FFE0B8
+       - Warm Cream: #FFF2E3
+       - Deep Cocoa: #59351F
+       - Dark Espresso: #3D281D
+       ===================================================================== */
+    .theme-glass {
+      --bg-gradient: transparent;
+      --text-main: #624A3A;
+      --text-title: #59351F;
+      --text-subtitle: #70452C;
+      --text-muted: #806B5A;
+      --title-gradient: linear-gradient(180deg, #59351F 0%, #8C4722 52%, #D96426 100%);
+      --panel-bg: rgba(255, 242, 227, 0.72);
+      --panel-border: rgba(255, 150, 61, 0.48);
+      --panel-shadow:
+        0 20px 46px rgba(89, 53, 31, 0.18),
+        0 0 28px rgba(255, 180, 119, 0.28),
+        inset 0 1.5px 1.5px rgba(255, 224, 184, 0.85);
+      --accent-primary: #FF963D;
+      --accent-secondary: #F47B35;
+      --accent-gold: #EFAE45;
+      --accent-champagne: #FFE0B8;
+    }
+
+    .theme-glass .glass-surface {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 242, 227, 0.72) 0%,
+        rgba(255, 224, 184, 0.56) 48%,
+        rgba(255, 180, 119, 0.24) 100%
+      );
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border: 1px solid rgba(255, 150, 61, 0.48);
+      box-shadow:
+        0 20px 46px rgba(89, 53, 31, 0.18),
+        0 0 26px rgba(255, 150, 61, 0.16),
+        inset 0 1.5px 1.5px rgba(255, 224, 184, 0.85),
+        inset 0 -2px 6px rgba(244, 123, 53, 0.14);
+    }
+
+    .theme-glass .glass-pill {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 224, 184, 0.78),
+        rgba(255, 180, 119, 0.34)
+      );
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 150, 61, 0.42);
+      color: #59351F;
+    }
+
+    .theme-glass .quest-btn {
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 224, 184, 0.78);
+      box-shadow:
+        0 10px 24px rgba(89, 53, 31, 0.18),
+        0 0 18px rgba(255, 180, 119, 0.28),
+        inset 0 1.5px 1.5px rgba(255, 242, 227, 0.78);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.2s ease;
+    }
+
+    .theme-glass .quest-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -85%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 224, 184, 0.48), transparent);
+      transform: skewX(-24deg);
+      transition: left 0.55s ease;
+    }
+
+    .theme-glass .quest-btn:hover::before {
+      left: 135%;
+    }
+
+    .theme-glass .quest-btn:hover {
+      transform: translateY(-2px) scale(1.015);
+      border-color: #FFE0B8;
+      box-shadow:
+        0 14px 30px rgba(89, 53, 31, 0.24),
+        0 0 26px rgba(255, 150, 61, 0.42),
+        inset 0 1.5px 2px rgba(255, 242, 227, 0.9);
+    }
+
+    .theme-glass .quest-btn:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    /* =====================================================================
+       THEME 2: CLAY (PASTEL CLAYMORPHISM - 50 POINTS)
+       ===================================================================== */
+    .theme-clay {
+      --bg-gradient: transparent;
+      --text-main: #4a5746;
+      --text-title: #3E4D3A;
+      --text-subtitle: #5A6B55;
+      --text-muted: #788b70;
+      --title-gradient: linear-gradient(180deg, #788b70 0%, #5c6e55 55%, #7c6b91 100%);
+      --panel-bg: #f5f0e6;
+      --panel-border: rgba(255, 255, 255, 0.9);
+      --panel-shadow:
+        14px 18px 32px rgba(120, 139, 112, 0.25),
+        -8px -8px 20px rgba(255, 255, 255, 0.86),
+        inset 4px 5px 10px rgba(255, 255, 255, 0.78),
+        inset -5px -6px 12px rgba(189, 184, 176, 0.34);
+      --accent-primary: #a8bfa8;
+      --accent-secondary: #b7a6c9;
+      --accent-gold: #e8d89a;
+      --accent-champagne: #f5f0e6;
+    }
+
+    .theme-clay .glass-surface {
+      background-color: #f5f0e6;
+      background-image: radial-gradient(rgba(120, 139, 112, 0.06) 1px, transparent 0);
+      background-size: 14px 14px;
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        14px 18px 32px rgba(120, 139, 112, 0.24),
+        -8px -8px 20px rgba(255, 255, 255, 0.85),
+        inset 3px 4px 9px rgba(255, 255, 255, 0.78),
+        inset -4px -5px 10px rgba(189, 184, 176, 0.32);
+    }
+
+    .theme-clay .glass-pill {
+      background-color: #ebe4d5;
+      border: 1px solid rgba(120, 139, 112, 0.3);
+      color: #4a5746;
+    }
+
+    .theme-clay .quest-btn {
+      border: 2px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 7px 0 rgba(120, 139, 112, 0.36),
+        0 14px 24px rgba(120, 139, 112, 0.24),
+        inset 0 3px 6px rgba(255, 255, 255, 0.65),
+        inset 0 -3px 6px rgba(120, 139, 112, 0.18);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+    }
+
+    .theme-clay .quest-btn:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow:
+        0 10px 0 rgba(120, 139, 112, 0.38),
+        0 18px 28px rgba(120, 139, 112, 0.28),
+        inset 0 3px 7px rgba(255, 255, 255, 0.75),
+        inset 0 -3px 6px rgba(120, 139, 112, 0.18);
+    }
+
+    .theme-clay .quest-btn:active {
+      transform: translateY(5px) scale(0.985);
+      box-shadow:
+        0 2px 0 rgba(120, 139, 112, 0.36),
+        0 5px 10px rgba(120, 139, 112, 0.2),
+        inset 0 2px 5px rgba(120, 139, 112, 0.25);
+    }
+
+    /* =====================================================================
+       THEME 3: CLEAR (FUTURISTIC 3D CRYSTAL INTERFACE - 100 POINTS)
+       ===================================================================== */
+    .theme-clear {
+      --bg-gradient: transparent;
+      --text-main: #e8edf7;
+      --text-title: #ffffff;
+      --text-subtitle: #c8d2e5;
+      --text-muted: #c8d2e5;
+      --title-gradient: linear-gradient(180deg, #ffffff 0%, #54d6e8 48%, #7ea0ff 100%);
+      --panel-bg: rgba(34, 43, 88, 0.56);
+      --panel-border: rgba(84, 214, 232, 0.55);
+      --panel-shadow:
+        0 22px 48px rgba(20, 27, 62, 0.45),
+        0 0 24px rgba(84, 214, 232, 0.2),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.78),
+        inset 0 -2px 4px rgba(49, 87, 213, 0.45);
+      --accent-primary: #3157d5;
+      --accent-secondary: #54d6e8;
+      --accent-gold: #e8edf7;
+      --accent-champagne: #c8d2e5;
+    }
+
+    .theme-clear .glass-surface {
+      background: linear-gradient(135deg, rgba(49, 87, 213, 0.34), rgba(34, 43, 88, 0.66));
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1.5px solid rgba(84, 214, 232, 0.58);
+      box-shadow:
+        0 20px 44px rgba(20, 27, 62, 0.42),
+        0 0 22px rgba(84, 214, 232, 0.18),
+        inset 0 2px 1.5px rgba(255, 255, 255, 0.75),
+        inset 0 -2px 5px rgba(49, 87, 213, 0.5);
+    }
+
+    .theme-clear .glass-pill {
+      background: rgba(34, 43, 88, 0.55);
+      border: 1px solid rgba(84, 214, 232, 0.45);
+      color: #e8edf7;
+    }
+
+    .theme-clear .quest-btn {
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(84, 214, 232, 0.72);
+      box-shadow:
+        0 10px 24px rgba(20, 27, 62, 0.4),
+        0 3px 0 rgba(49, 87, 213, 0.72),
+        0 0 16px rgba(84, 214, 232, 0.25),
+        inset 0 2px 2px rgba(255, 255, 255, 0.82);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.2s ease;
+    }
+
+    .theme-clear .quest-btn:hover {
+      transform: translateY(-2px) scale(1.015);
+      border-color: #54d6e8;
+      box-shadow:
+        0 14px 30px rgba(20, 27, 62, 0.48),
+        0 4px 0 rgba(49, 87, 213, 0.88),
+        0 0 26px rgba(84, 214, 232, 0.5),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95);
+    }
+
+    .theme-clear .quest-btn:active {
+      transform: translateY(2px) scale(0.985);
+    }
+
+    /* =====================================================================
+       GRADIENT CONDENSED DISPLAY TITLE
+       ===================================================================== */
+    .quest-title-text {
+      background: var(--title-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(255, 224, 184, 0.45));
+    }
+
+    .theme-clear .quest-title-text {
+      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.3));
+    }
+
+    /* =====================================================================
+       BLACK PANTHER INSPIRED GREEN & RED POWER IMPACT ANIMATIONS
+       ===================================================================== */
+    @keyframes greenFlashAnim {
+      0% { opacity: 0; }
+      22% { opacity: 0.52; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes redFlashAnim {
+      0% { opacity: 0; }
+      22% { opacity: 0.48; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes powerWaveExpand {
+      0% {
+        transform: translate(-50%, -50%) scale(0.18);
+        opacity: 0.95;
+      }
+      70% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(2.45);
+        opacity: 0;
+      }
+    }
+
+    @keyframes screenShakeControlled {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20% { transform: translate3d(-4px, 2px, 0); }
+      40% { transform: translate3d(4px, -2px, 0); }
+      60% { transform: translate3d(-3px, -1px, 0); }
+      80% { transform: translate3d(2px, 1px, 0); }
+    }
+
+    @keyframes wrongCardJolt {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(4px); }
+    }
+
+    @keyframes popInBadge {
+      0% {
+        opacity: 0;
+        transform: scale(0.45) translateY(12px);
+      }
+      65% {
+        opacity: 1;
+        transform: scale(1.08) translateY(-2px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes screenEnterAnim {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes menuItemStagger {
+      0% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes particleBurst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0.15);
+      }
+    }
+
+    @keyframes waveBarBounce {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+
+    .animate-green-flash {
+      animation: greenFlashAnim 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-red-flash {
+      animation: redFlashAnim 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-power-wave {
+      animation: powerWaveExpand 0.9s cubic-bezier(0.12, 0.85, 0.25, 1) forwards;
+    }
+
+    .animate-screen-shake {
+      animation: screenShakeControlled 0.42s ease-out;
+    }
+
+    .animate-wrong-jolt {
+      animation: wrongCardJolt 0.42s ease-out;
+    }
+
+    .animate-pop-badge {
+      animation: popInBadge 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-particle {
+      animation: particleBurst 0.82s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Respect reduced motion accessibility preference */
+    @media (prefers-reduced-motion: reduce) {
+      .animate-green-flash,
+      .animate-red-flash,
+      .animate-power-wave,
+      .animate-screen-shake,
+      .animate-wrong-jolt,
+      .animate-pop-badge,
+      .animate-particle {
+        animation: none !important;
+      }
+      .screen-enter,
+      .menu-item-stagger {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    .screen-enter {
+      animation: screenEnterAnim 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .menu-item-stagger {
+      animation: menuItemStagger 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(201, 107, 53, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useCallback, useMemo } = React;
+
+    /* =======================================================================
+       1. CONFIGURATION & OFFICIAL AUDIO SOURCES
+       ======================================================================= */
+    const AUDIO_CONFIG = {
+      bgm: {
+        title: 'Rises the Moon – Liana Flores (Instrumental)',
+        url: 'https://raw.githubusercontent.com/smassrgb/Aktiviti-1/main/rises%20the%20moon%20-%20liana%20flores%20(instrumental).mp3',
+        defaultVolume: 0.5,
+      },
+      prayers: {
+        SUBUH: {
+          id: 'SUBUH',
+          label: 'SUBUH',
+          malayName: 'Solat Fardu Subuh',
+          rakaat: '2 Rakaat',
+          audioUrl: 'https://raw.githubusercontent.com/smassrgb/Aktiviti-1/main/subuh.m4a',
+          arabic: 'أُصَلِّي فَرْضَ الصُّبْحِ رَكْعَتَيْنِ أَدَاءً لِلَّهِ تَعَالَى',
+          transliteration: 'Uṣallī farḍa ṣ-ṣubḥi rak‘atayni adā’an lillāhi ta‘ālā',
+          meaning:
+            'Sahaja aku solat fardu Subuh dua rakaat tunai kerana Allah Taala.',
+        },
+        ZOHOR: {
+          id: 'ZOHOR',
+          label: 'ZOHOR',
+          malayName: 'Solat Fardu Zohor',
+          rakaat: '4 Rakaat',
+          audioUrl: 'https://raw.githubusercontent.com/smassrgb/Aktiviti-1/main/zohor.m4a',
+          arabic: 'أُصَلِّي فَرْضَ الظُّهْرِ أَرْبَعَ رَكَعَاتٍ أَدَاءً لِلَّهِ تَعَالَى',
+          transliteration: 'Uṣallī farḍa ẓ-ẓuhri arba‘a raka‘ātin adā’an lillāhi ta‘ālā',
+          meaning:
+            'Sahaja aku solat fardu Zohor empat rakaat tunai kerana Allah Taala.',
+        },
+        ASAR: {
+          id: 'ASAR',
+          label: 'ASAR',
+          malayName: 'Solat Fardu Asar',
+          rakaat: '4 Rakaat',
+          audioUrl: 'https://raw.githubusercontent.com/smassrgb/Aktiviti-1/main/asar.m4a',
+          arabic: 'أُصَلِّي فَرْضَ الْعَصْرِ أَرْبَعَ رَكَعَاتٍ أَدَاءً لِلَّهِ تَعَالَى',
+          transliteration: 'Uṣallī farḍa l-‘aṣri arba‘a raka‘ātin adā’an lillāhi ta‘ālā',
+          meaning:
+            'Sahaja aku solat fardu Asar empat rakaat tunai kerana Allah Taala.',
+        },
+        MAGHRIB: {
+          id: 'MAGHRIB',
+          label: 'MAGHRIB',
+          malayName: 'Solat Fardu Maghrib',
+          rakaat: '3 Rakaat',
+          audioUrl: 'https://raw.githubusercontent.com/smassrgb/Aktiviti-1/main/maghrib.m4a',
+          arabic: 'أُصَلِّي فَرْضَ الْمَغْرِبِ ثَلَاثَ رَكَعَاتٍ أَدَاءً لِلَّهِ تَعَالَى',
+          transliteration: 'Uṣallī farḍa l-maghribi thalātha raka‘ātin adā’an lillāhi ta‘ālā',
+          meaning:
+            'Sahaja aku solat fardu Maghrib tiga rakaat tunai kerana Allah Taala.',
+        },
+        ISYAK: {
+          id: 'ISYAK',
+          label: 'ISYAK',
+          malayName: 'Solat Fardu Isyak',
+          rakaat: '4 Rakaat',
+          audioUrl: 'https://raw.githubusercontent.com/smassrgb/Aktiviti-1/main/isyak.m4a',
+          arabic: 'أُصَلِّي فَرْضَ الْعِشَاءِ أَرْبَعَ رَكَعَاتٍ أَدَاءً لِلَّهِ تَعَالَى',
+          transliteration: 'Uṣallī farḍa l-‘ishā’i arba‘a raka‘ātin adā’an lillāhi ta‘ālā',
+          meaning:
+            'Sahaja aku solat fardu Isyak empat rakaat tunai kerana Allah Taala.',
+        },
+      },
+    };
+
+    const PRAYER_ORDER = ['SUBUH', 'ZOHOR', 'ASAR', 'MAGHRIB', 'ISYAK'];
+
+    const THEMES = {
+      GLASS: {
+        id: 'GLASS',
+        name: 'GLASS',
+        price: 0,
+        badge: 'DEFAULT THEME',
+        cssClass: 'theme-glass',
+        tagline: 'Extreme Glassmorphism & Amber Glow',
+        description:
+          'Permukaan kaca berlapis, pantulan lembut, biasan hangat jingga-emas dan panel lutsinar moden.',
+        swatches: ['#C96B35', '#F29A52', '#E9AE55', '#F5D8B0'],
+      },
+      CLAY: {
+        id: 'CLAY',
+        name: 'CLAY',
+        price: 50,
+        badge: '50 MATA',
+        cssClass: 'theme-clay',
+        tagline: 'Sculpted Matte Claymorphism 3D',
+        description:
+          'Tekstur tanah liat lembut, bayang okklusi ambien, butang timbul 3D dan rona terakota-koko hangat.',
+        swatches: ['#C87950', '#E6A17D', '#D9B99B', '#E4B94F'],
+      },
+      CLEAR: {
+        id: 'CLEAR',
+        name: 'CLEAR',
+        price: 100,
+        badge: '100 MATA',
+        cssClass: 'theme-clear',
+        tagline: 'Ultra-Clear Acrylic & Crystal 3D',
+        description:
+          'Panel akrilik jernih seperti kristal, tepi berbias, cahaya sejuk artik dan pantulan tajam.',
+        swatches: ['#DDEFF5', '#F8FCFF', '#9ECBD9', '#647E8C'],
+      },
+    };
+
+    const STORAGE_KEYS = {
+      PLAYER_NAME: 'saq_player_name_v1',
+      ACTIVE_SESSION_USER: 'saq_active_session_user_v1',
+      POINTS: 'saq_points_v1',
+      PROGRESS: 'saq_progress_v1',
+      ACTIVE_THEME: 'saq_active_theme_v1',
+      UNLOCKED_THEMES: 'saq_unlocked_themes_v1',
+      SETTINGS: 'saq_settings_v1',
+      LEADERBOARD: 'saq_leaderboard_v1',
+    };
+
+    const DEFAULT_SETTINGS = {
+      resolution: 'auto', // 'auto' | '1280x720' | '1366x768' | '1920x1080'
+      uiScale: 100, // 85 to 115
+      sfxEnabled: true,
+      sfxVolume: 0.15, // Default SFX volume: 15% (0.15), max slider 30% (0.30)
+      bgmEnabled: true,
+      bgmVolume: 0.02, // Default BGM volume: 2% (0.02), max slider 5% (0.05)
+    };
+
+    /* =======================================================================
+       2. INLINE SVG ICON SET (PREMIUM GAMING & ISLAMIC GEOMETRIC ACCENTS)
+       ======================================================================= */
+    const Icons = {
+      Play: ({ className = 'w-5 h-5' }) => (
+        <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+          <path d="M7.5 5.25a1 1 0 0 1 1.52-.85l10.5 6.75a1 1 0 0 1 0 1.7l-10.5 6.75A1 1 0 0 1 7.5 18.75V5.25Z" />
+        </svg>
+      ),
+      Pause: ({ className = 'w-5 h-5' }) => (
+        <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+          <rect x="6" y="5" width="4" height="14" rx="1.2" />
+          <rect x="14" y="5" width="4" height="14" rx="1.2" />
+        </svg>
+      ),
+      Replay: ({ className = 'w-5 h-5' }) => (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+      ),
+      BookOpen: ({ className = 'w-5 h-5' }) => (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className={className}>
+          <path d="M2 6.5A2.5 2.5 0 0 1 4.5 4H10a2 2 0 0 1 2 2v14a1.5 1.5 0 0 0-1.5-1.5H4.5A2.5 2.5 0 0 1 2 16V6.5Z" />
+          <path d="M22 6.5A2.5 2.5 0 0 0 19.5 4H14a2 2 0 0 0-2 2v14a1.5 1.5 0 0 1 1.5-1.5h6A2.5 2.5 0 0 0 22 16V6.5Z" />
+        </svg>
+      ),
+      Trophy: ({ className = 'w-5 h-5' }) => (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className={className}>
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+          <path d="M4 22h16" />
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+        </svg>
+      ),
+      Settings: ({ className = 'w-5 h-5' }) => (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className={className}>
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+        </svg>
+      ),
+      Palette: ({ className = 'w-5 h-5' }) => (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className={className}>
+          <circle cx="13.5" cy="6.5" r=".8" fill="currentColor" />
+          <circle cx="17.5" cy="10.5" r=".8" fill="currentColor" />
+          <circle cx="8.5" cy="7.5" r=".8" fill="currentColor" />
+          <circle cx="6.5" cy="12.5" r=".8" fill="currentColor" />
+          <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2Z" />
+        </svg>
+      ),
+      Quit: ({ className = 'w-5 h-5' }) => (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className={className}>
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
+      ),
+      Back: ({ className = 'w-5 h-5' }) => (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      ),
+      Sparkles: ({ className = 'w-5 h-5' }) => (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+          <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z" />
+        </svg>
+      ),
+      Lock: ({ className = 'w-4 h-4' }) => (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+      ),
+      Check: ({ className = 'w-5 h-5' }) => (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      ),
+      Cross: ({ className = 'w-5 h-5' }) => (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      ),
+      Volume: ({ className = 'w-5 h-5' }) => (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className={className}>
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+      ),
+      Fullscreen: ({ className = 'w-4 h-4' }) => (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className={className}>
+          <polyline points="15 3 21 3 21 9" />
+          <polyline points="9 21 3 21 3 15" />
+          <line x1="21" y1="3" x2="14" y2="10" />
+          <line x1="3" y1="21" x2="10" y2="14" />
+        </svg>
+      ),
+      LogoEmblem: ({ className = 'w-14 h-14' }) => (
+        <svg viewBox="0 0 64 64" fill="none" className={className}>
+          <defs>
+            <linearGradient id="saqGoldGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FFFDF8" />
+              <stop offset="40%" stopColor="#F5D8B0" />
+              <stop offset="78%" stopColor="#E9AE55" />
+              <stop offset="100%" stopColor="#C96B35" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="28" stroke="url(#saqGoldGrad)" strokeWidth="2.2" strokeDasharray="5 4" opacity="0.85" />
+          <path
+            d="M32 10L49 22V42L32 54L15 42V22L32 10Z"
+            fill="rgba(201,107,53,0.16)"
+            stroke="url(#saqGoldGrad)"
+            strokeWidth="2.2"
+          />
+          <path
+            d="M38.5 22.5A11.5 11.5 0 1 0 41.5 39.5A9.2 9.2 0 1 1 38.5 22.5Z"
+            fill="url(#saqGoldGrad)"
+          />
+          <circle cx="42" cy="21" r="2.2" fill="#FFFDF8" />
+        </svg>
+      ),
+      ChevronRight: ({ className = 'w-5 h-5' }) => (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" className={className}>
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      ),
+      UserBadge: ({ className = 'w-4 h-4' }) => (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className={className}>
+          <path d="M20 21a8 8 0 0 0-16 0" />
+          <circle cx="12" cy="8" r="4" />
+        </svg>
+      ),
+    };
+
+    /* =======================================================================
+       3. CENTRAL AUDIO MANAGER (SINGLE SOURCE OF TRUTH FOR ALL AUDIO)
+       =======================================================================
+       Handles:
+       - Background music ("Rises the Moon" instrumental loop)
+       - Prayer niat audio (Subuh, Zohor, Asar, Maghrib, Isyak)
+       - Web Audio synthesized SFX (button click, success chime, wrong buzz)
+       - Smooth fade-in & fade-out without overlapping intervals
+       - Screen-based BGM rules & Page Visibility / window.blur auto-stop
+       - Priority: 1. Prayer audio, 2. SFX, 3. BGM
+       ======================================================================= */
+    class CentralAudioManager {
+      constructor() {
+        this.bgmAudio = null;
+        this.prayerAudio = null;
+        this.audioCtx = null;
+
+        this.settings = { ...DEFAULT_SETTINGS };
+        this.currentScreen = 'LOGIN';
+        this.isTabHidden = false;
+        this.prayerPlaying = false;
+        this.isPreviewingMusic = false;
+
+        this.fadeTimer = null;
+        this.prayerListeners = new Set();
+        this.errorListeners = new Set();
+
+        this.initElements();
+        this.bindVisibilityListeners();
+      }
+
+      clampBgmVolume(val) {
+        const num = Number(val);
+        if (!Number.isFinite(num)) return 0.02;
+        return Math.max(0, Math.min(0.05, num));
+      }
+
+      clampSfxVolume(val) {
+        const num = Number(val);
+        if (!Number.isFinite(num)) return 0.15;
+        return Math.max(0, Math.min(0.3, num));
+      }
+
+      initElements() {
+        try {
+          this.bgmAudio = new Audio(AUDIO_CONFIG.bgm.url);
+          this.bgmAudio.loop = true;
+          this.bgmAudio.preload = 'auto';
+          this.bgmAudio.volume = this.clampBgmVolume(this.settings.bgmVolume);
+        } catch (err) {
+          console.warn('BGM Audio init fallback:', err);
+        }
+
+        try {
+          this.prayerAudio = new Audio();
+          this.prayerAudio.preload = 'auto';
+
+          this.prayerAudio.addEventListener('play', () => {
+            this.prayerPlaying = true;
+            this.isPreviewingMusic = false;
+            this.notifyPrayerState('playing');
+            // Fade out BGM smoothly (1.2s) when prayer audio starts
+            this.fadeOutBackgroundMusic(1200);
+          });
+
+          this.prayerAudio.addEventListener('pause', () => {
+            if (!this.prayerAudio.ended) {
+              this.prayerPlaying = false;
+              this.notifyPrayerState('paused');
+              if (this.canPlayBGMForScreen(this.currentScreen) && !this.isTabHidden && this.settings.bgmEnabled) {
+                this.fadeInBackgroundMusic(2200);
+              }
+            }
+          });
+
+          this.prayerAudio.addEventListener('ended', () => {
+            this.prayerPlaying = false;
+            this.notifyPrayerState('ended');
+            if (this.canPlayBGMForScreen(this.currentScreen) && !this.isTabHidden && this.settings.bgmEnabled) {
+              this.fadeInBackgroundMusic(2400);
+            }
+          });
+
+          this.prayerAudio.addEventListener('error', () => {
+            this.prayerPlaying = false;
+            this.notifyPrayerState('error');
+            this.notifyError('Gagal memuatkan fail audio niat solat. Sila semak sambungan atau cuba semula.');
+            if (this.canPlayBGMForScreen(this.currentScreen) && !this.isTabHidden && this.settings.bgmEnabled) {
+              this.fadeInBackgroundMusic(2000);
+            }
+          });
+        } catch (err) {
+          console.warn('Prayer Audio init fallback:', err);
+        }
+      }
+
+      onPrayerStateChange(cb) {
+        this.prayerListeners.add(cb);
+        return () => this.prayerListeners.delete(cb);
+      }
+
+      onAudioError(cb) {
+        this.errorListeners.add(cb);
+        return () => this.errorListeners.delete(cb);
+      }
+
+      notifyPrayerState(state) {
+        this.prayerListeners.forEach((cb) => cb(state));
+      }
+
+      notifyError(msg) {
+        this.errorListeners.forEach((cb) => cb(msg));
+      }
+
+      clearError() {
+        this.notifyError(null);
+      }
+
+      ensureAudioContext() {
+        if (!this.audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          this.audioCtx = new Ctx();
+        }
+        if (this.audioCtx && this.audioCtx.state === 'suspended') {
+          this.audioCtx.resume().catch(() => {});
+        }
+      }
+
+      canPlayBGMForScreen(screen) {
+        // BGM rules:
+        // LOGIN: strictly OFF
+        // MAIN_MENU: ON at 2% (0.02)
+        // QUIZ: ON at 2% (0.02) when prayer audio is not playing
+        // REVIEW, LEADERBOARD, THEME_STORE, SETTINGS: OFF
+        return screen === 'MAIN_MENU' || screen === 'QUIZ';
+      }
+
+      updateSettings(newSettings) {
+        const prevBgmEnabled = this.settings.bgmEnabled;
+        const nextBgmVol = this.clampBgmVolume(
+          newSettings.bgmVolume !== undefined ? newSettings.bgmVolume : this.settings.bgmVolume
+        );
+        const nextSfxVol = this.clampSfxVolume(
+          newSettings.sfxVolume !== undefined ? newSettings.sfxVolume : this.settings.sfxVolume
+        );
+
+        this.settings = {
+          ...this.settings,
+          ...newSettings,
+          bgmVolume: nextBgmVol,
+          sfxVolume: nextSfxVol,
+        };
+
+        if (!this.settings.bgmEnabled) {
+          this.isPreviewingMusic = false;
+          this.stopBackgroundMusic();
+        } else if (this.bgmAudio && !this.prayerPlaying && !this.isTabHidden) {
+          if (!this.bgmAudio.paused) {
+            this.bgmAudio.volume = this.clampBgmVolume(this.settings.bgmVolume);
+          } else if (this.canPlayBGMForScreen(this.currentScreen) && prevBgmEnabled === false) {
+            this.playBackgroundMusic();
+          }
+        }
+      }
+
+      setScreen(screen) {
+        this.currentScreen = screen;
+        this.isPreviewingMusic = false;
+
+        // Always stop prayer niat audio when leaving QUIZ or REVIEW
+        if (screen !== 'QUIZ' && screen !== 'REVIEW') {
+          this.stopPrayerAudio(false);
+        }
+
+        if (screen === 'LOGIN') {
+          this.stopBackgroundMusic();
+          return;
+        }
+
+        if (this.canPlayBGMForScreen(screen)) {
+          if (this.settings.bgmEnabled && !this.isTabHidden && !this.prayerPlaying) {
+            this.playBackgroundMusic();
+          } else {
+            this.stopBackgroundMusic();
+          }
+        } else {
+          // REVIEW, LEADERBOARD, THEME_STORE, SETTINGS -> BGM OFF
+          this.stopBackgroundMusic();
+        }
+      }
+
+      clearFadeTimer() {
+        if (this.fadeTimer) {
+          clearInterval(this.fadeTimer);
+          this.fadeTimer = null;
+        }
+      }
+
+      playBackgroundMusic() {
+        if (!this.bgmAudio) return;
+        if (!this.settings.bgmEnabled) return;
+        if (!this.canPlayBGMForScreen(this.currentScreen)) return;
+        if (this.isTabHidden || document.hidden) return;
+        if (this.prayerPlaying) return;
+
+        this.clearFadeTimer();
+        const targetVol = this.clampBgmVolume(this.settings.bgmVolume);
+        this.bgmAudio.volume = targetVol;
+
+        if (this.bgmAudio.paused) {
+          this.bgmAudio.play().catch(() => {
+            // Autoplay blocked until next user gesture; handled gracefully
+          });
+        }
+      }
+
+      previewBackgroundMusicInSettings() {
+        if (!this.bgmAudio || this.isTabHidden || document.hidden) return;
+        if (!this.settings.bgmEnabled) return;
+        this.stopPrayerAudio(false);
+        this.isPreviewingMusic = true;
+        this.clearFadeTimer();
+        const targetVol = this.clampBgmVolume(this.settings.bgmVolume);
+        this.bgmAudio.volume = 0;
+        this.bgmAudio.play().catch(() => {});
+        this.fadeInBackgroundMusic(2200, true);
+      }
+
+      fadeOutBackgroundMusic(durationMs = 1400) {
+        if (!this.bgmAudio) return;
+        this.clearFadeTimer();
+
+        const startVol = Math.min(0.05, this.bgmAudio.volume);
+        if (startVol <= 0.0005 || this.bgmAudio.paused) {
+          this.bgmAudio.volume = 0;
+          return;
+        }
+
+        const steps = 28;
+        const stepTime = Math.max(30, Math.floor(durationMs / steps));
+        let currentStep = 0;
+
+        this.fadeTimer = setInterval(() => {
+          currentStep += 1;
+          const progress = Math.min(1, currentStep / steps);
+          const nextVol = Math.max(0, startVol * (1 - progress));
+          this.bgmAudio.volume = Math.min(0.05, Math.max(0, nextVol));
+
+          if (progress >= 1) {
+            this.clearFadeTimer();
+            this.bgmAudio.volume = 0;
+          }
+        }, stepTime);
+      }
+
+      fadeInBackgroundMusic(durationMs = 2400, allowSettingsPreview = false) {
+        if (!this.bgmAudio) return;
+        if (!this.settings.bgmEnabled) return;
+        if (!allowSettingsPreview && !this.canPlayBGMForScreen(this.currentScreen)) return;
+        if (this.isTabHidden || document.hidden) return;
+        if (this.prayerPlaying) return;
+
+        this.clearFadeTimer();
+        const targetVol = this.clampBgmVolume(this.settings.bgmVolume);
+        const startVol = this.bgmAudio.paused ? 0 : Math.min(targetVol, this.bgmAudio.volume);
+
+        if (this.bgmAudio.paused) {
+          this.bgmAudio.volume = 0;
+          this.bgmAudio.play().catch(() => {});
+        }
+
+        const steps = 36;
+        const stepTime = Math.max(40, Math.floor(durationMs / steps));
+        let currentStep = 0;
+
+        this.fadeTimer = setInterval(() => {
+          currentStep += 1;
+          const progress = Math.min(1, currentStep / steps);
+          const nextVol = Math.min(targetVol, startVol + (targetVol - startVol) * progress);
+          this.bgmAudio.volume = this.clampBgmVolume(nextVol);
+
+          if (progress >= 1) {
+            this.clearFadeTimer();
+            this.bgmAudio.volume = targetVol;
+          }
+        }, stepTime);
+      }
+
+      stopBackgroundMusic() {
+        this.clearFadeTimer();
+        this.isPreviewingMusic = false;
+        if (!this.bgmAudio) return;
+        try {
+          this.bgmAudio.pause();
+          this.bgmAudio.currentTime = 0;
+          this.bgmAudio.volume = 0;
+        } catch (e) {}
+      }
+
+      playPrayerAudio(prayerKey, forceReplay = false) {
+        const prayer = AUDIO_CONFIG.prayers[prayerKey];
+        if (!prayer || !this.prayerAudio) return;
+
+        this.clearError();
+
+        try {
+          const isSameSrc = this.prayerAudio.src === prayer.audioUrl;
+          if (!isSameSrc) {
+            this.prayerAudio.pause();
+            this.prayerAudio.src = prayer.audioUrl;
+            this.prayerAudio.load();
+          } else if (forceReplay) {
+            this.prayerAudio.currentTime = 0;
+          }
+
+          this.prayerAudio.volume = 1.0;
+          const playPromise = this.prayerAudio.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              this.prayerPlaying = false;
+              this.notifyPrayerState('error');
+              this.notifyError('Audio tidak dapat dimainkan. Sila tekan butang cuba semula.');
+            });
+          }
+        } catch (err) {
+          this.prayerPlaying = false;
+          this.notifyPrayerState('error');
+          this.notifyError('Ralat memainkan audio niat solat.');
+        }
+      }
+
+      pausePrayerAudio() {
+        if (!this.prayerAudio) return;
+        try {
+          this.prayerAudio.pause();
+          this.prayerPlaying = false;
+          this.notifyPrayerState('paused');
+        } catch (e) {}
+      }
+
+      stopPrayerAudio(triggerBgFadeIn = true) {
+        if (!this.prayerAudio) return;
+        try {
+          this.prayerAudio.pause();
+          this.prayerAudio.currentTime = 0;
+          this.prayerPlaying = false;
+          this.notifyPrayerState('stopped');
+          if (
+            triggerBgFadeIn &&
+            this.settings.bgmEnabled &&
+            this.canPlayBGMForScreen(this.currentScreen) &&
+            !this.isTabHidden &&
+            !document.hidden
+          ) {
+            this.fadeInBackgroundMusic(2200);
+          }
+        } catch (e) {}
+      }
+
+      playClickSFX() {
+        if (!this.settings.sfxEnabled) return;
+        this.ensureAudioContext();
+        if (!this.audioCtx) return;
+
+        try {
+          const now = this.audioCtx.currentTime;
+          const osc = this.audioCtx.createOscillator();
+          const gain = this.audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(740, now + 0.06);
+
+          const sfxScaled = this.clampSfxVolume(this.settings.sfxVolume) / 0.3;
+          const vol = Math.max(0.004, sfxScaled * 0.14);
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.075);
+
+          osc.connect(gain);
+          gain.connect(this.audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } catch (e) {}
+      }
+
+      playUnlockSFX() {
+        if (!this.settings.sfxEnabled) return;
+        this.ensureAudioContext();
+        if (!this.audioCtx) return;
+
+        try {
+          const now = this.audioCtx.currentTime;
+          const notes = [587.33, 880];
+          const sfxScaled = this.clampSfxVolume(this.settings.sfxVolume) / 0.3;
+          const vol = Math.max(0.005, sfxScaled * 0.16);
+
+          notes.forEach((freq, idx) => {
+            const osc = this.audioCtx.createOscillator();
+            const gain = this.audioCtx.createGain();
+            osc.type = 'triangle';
+            const start = now + idx * 0.08;
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.0005, start);
+            gain.gain.linearRampToValueAtTime(vol, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0005, start + 0.22);
+
+            osc.connect(gain);
+            gain.connect(this.audioCtx.destination);
+            osc.start(start);
+            osc.stop(start + 0.24);
+          });
+        } catch (e) {}
+      }
+
+      playCorrectSFX() {
+        if (!this.settings.sfxEnabled) return;
+        this.ensureAudioContext();
+        if (!this.audioCtx) return;
+
+        try {
+          const now = this.audioCtx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          const sfxScaled = this.clampSfxVolume(this.settings.sfxVolume) / 0.3;
+          const vol = Math.max(0.005, sfxScaled * 0.18);
+
+          notes.forEach((freq, idx) => {
+            const osc = this.audioCtx.createOscillator();
+            const gain = this.audioCtx.createGain();
+            osc.type = 'triangle';
+            const start = now + idx * 0.075;
+            osc.frequency.setValueAtTime(freq, start);
+
+            gain.gain.setValueAtTime(0.0005, start);
+            gain.gain.linearRampToValueAtTime(vol, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0005, start + 0.24);
+
+            osc.connect(gain);
+            gain.connect(this.audioCtx.destination);
+            osc.start(start);
+            osc.stop(start + 0.26);
+          });
+        } catch (e) {}
+      }
+
+      playWrongSFX() {
+        if (!this.settings.sfxEnabled) return;
+        this.ensureAudioContext();
+        if (!this.audioCtx) return;
+
+        try {
+          const now = this.audioCtx.currentTime;
+          const freqs = [220, 165];
+          const sfxScaled = this.clampSfxVolume(this.settings.sfxVolume) / 0.3;
+          const vol = Math.max(0.005, sfxScaled * 0.16);
+
+          freqs.forEach((freq, idx) => {
+            const osc = this.audioCtx.createOscillator();
+            const gain = this.audioCtx.createGain();
+            osc.type = 'sine';
+            const start = now + idx * 0.11;
+            osc.frequency.setValueAtTime(freq, start);
+            osc.frequency.linearRampToValueAtTime(freq * 0.85, start + 0.15);
+
+            gain.gain.setValueAtTime(vol, start);
+            gain.gain.exponentialRampToValueAtTime(0.0005, start + 0.17);
+
+            osc.connect(gain);
+            gain.connect(this.audioCtx.destination);
+            osc.start(start);
+            osc.stop(start + 0.19);
+          });
+        } catch (e) {}
+      }
+
+      stopAllAudio() {
+        this.stopPrayerAudio(false);
+        this.stopBackgroundMusic();
+      }
+
+      handleVisibilityChange() {
+        const hidden = document.visibilityState === 'hidden' || Boolean(document.hidden);
+        this.isTabHidden = hidden;
+
+        if (hidden) {
+          // Stop BGM and prayer audio immediately when tab is hidden
+          this.stopPrayerAudio(false);
+          this.stopBackgroundMusic();
+        } else {
+          // Only resume BGM if screen allows, setting is ON, not on LOGIN, and not playing prayer audio
+          if (
+            this.currentScreen !== 'LOGIN' &&
+            this.canPlayBGMForScreen(this.currentScreen) &&
+            this.settings.bgmEnabled &&
+            !this.prayerPlaying
+          ) {
+            this.fadeInBackgroundMusic(2200);
+          }
+        }
+      }
+
+      bindVisibilityListeners() {
+        document.addEventListener('visibilitychange', () => this.handleVisibilityChange());
+        window.addEventListener('blur', () => {
+          if (document.visibilityState === 'hidden' || document.hidden) {
+            this.isTabHidden = true;
+            this.stopPrayerAudio(false);
+            this.stopBackgroundMusic();
+          }
+        });
+        window.addEventListener('focus', () => {
+          if (document.visibilityState === 'visible' && !document.hidden) {
+            this.isTabHidden = false;
+            if (
+              this.currentScreen !== 'LOGIN' &&
+              this.canPlayBGMForScreen(this.currentScreen) &&
+              this.settings.bgmEnabled &&
+              !this.prayerPlaying
+            ) {
+              this.fadeInBackgroundMusic(2200);
+            }
+          }
+        });
+      }
+    }
+
+    const audioManager = new CentralAudioManager();
+
+    /* =======================================================================
+       4. SHARED VISUAL COMPONENTS (WAVEFORM, POWER IMPACT, HEADER BAR)
+       ======================================================================= */
+    const WaveformVisualizer = ({ isPlaying, activeThemeId, compact = false }) => {
+      const bars = compact ? 14 : 22;
+      const barColor =
+        activeThemeId === 'CLAY'
+          ? '#788B70'
+          : activeThemeId === 'CLEAR'
+          ? '#54D6E8'
+          : '#F47B35';
+
+      return (
+        <div
+          className={`flex items-center justify-center gap-1 ${
+            compact ? 'h-7' : 'h-12'
+          } px-3 rounded-xl`}
+          aria-hidden="true"
+        >
+          {Array.from({ length: bars }).map((_, idx) => {
+            const delay = `${((idx * 73) % 600) - 600}ms`;
+            const baseHeight = 25 + ((idx * 19) % 55);
+            return (
+              <span
+                key={idx}
+                style={{
+                  backgroundColor: barColor,
+                  height: isPlaying ? '100%' : `${baseHeight}%`,
+                  animation: isPlaying ? `waveBarBounce 0.72s ease-in-out infinite` : 'none',
+                  animationDelay: delay,
+                  opacity: isPlaying ? 0.95 : 0.42,
+                  transition: 'height 0.25s ease, opacity 0.25s ease',
+                }}
+                className="w-1 sm:w-1.5 rounded-full origin-center"
+              />
+            );
+          })}
+        </div>
+      );
+    };
+
+    const PowerImpactOverlay = ({ impact }) => {
+      // impact: null | { type: 'CORRECT' | 'WRONG', key: number }
+      if (!impact) return null;
+      const isCorrect = impact.type === 'CORRECT';
+
+      const particles = useMemo(() => {
+        return Array.from({ length: 18 }).map((_, i) => {
+          const angle = (i / 18) * Math.PI * 2;
+          const dist = 85 + (i % 4) * 34;
+          return {
+            id: i,
+            tx: `${Math.cos(angle) * dist}px`,
+            ty: `${Math.sin(angle) * dist}px`,
+            size: 6 + (i % 3) * 4,
+          };
+        });
+      }, [impact.key]);
+
+      return (
+        <div
+          key={impact.key}
+          className="fixed inset-0 z-50 pointer-events-none flex items-center justify-center overflow-hidden"
+        >
+          {/* Rapid Screen Flash */}
+          <div
+            className={`absolute inset-0 ${
+              isCorrect ? 'animate-green-flash' : 'animate-red-flash'
+            }`}
+            style={{
+              background: isCorrect
+                ? 'radial-gradient(circle, rgba(57,255,136,0.45) 0%, rgba(0,200,120,0.22) 60%, rgba(6,61,46,0.35) 100%)'
+                : 'radial-gradient(circle, rgba(255,69,69,0.42) 0%, rgba(215,38,61,0.22) 60%, rgba(92,16,32,0.36) 100%)',
+            }}
+          />
+
+          {/* Expanding Energy Wave Ring */}
+          <div
+            className="absolute top-1/2 left-1/2 w-56 h-56 sm:w-72 sm:h-72 rounded-full animate-power-wave"
+            style={{
+              border: isCorrect ? '4px solid #39FF88' : '4px solid #FF4545',
+              boxShadow: isCorrect
+                ? '0 0 42px #39FF88, inset 0 0 28px rgba(0,200,120,0.65)'
+                : '0 0 42px #FF4545, inset 0 0 28px rgba(215,38,61,0.65)',
+            }}
+          />
+
+          {/* Energy Particles */}
+          <div className="relative flex items-center justify-center">
+            {particles.map((p) => (
+              <span
+                key={p.id}
+                style={{
+                  '--tx': p.tx,
+                  '--ty': p.ty,
+                  width: `${p.size}px`,
+                  height: `${p.size}px`,
+                  backgroundColor: isCorrect ? '#39FF88' : '#FF4545',
+                  boxShadow: isCorrect ? '0 0 12px #39FF88' : '0 0 12px #FF4545',
+                }}
+                className="absolute rounded-full animate-particle"
+              />
+            ))}
+
+            {/* Central Verdict Banner */}
+            <div
+              className="animate-pop-badge px-7 py-4 sm:px-9 sm:py-5 rounded-2xl flex items-center gap-3.5 backdrop-blur-md"
+              style={{
+                backgroundColor: isCorrect
+                  ? 'rgba(6, 61, 46, 0.88)'
+                  : 'rgba(92, 16, 32, 0.9)',
+                border: isCorrect ? '2px solid #39FF88' : '2px solid #FF4545',
+                boxShadow: isCorrect
+                  ? '0 0 36px rgba(57, 255, 136, 0.55)'
+                  : '0 0 36px rgba(255, 69, 69, 0.55)',
+              }}
+            >
+              <span
+                className="w-10 h-10 rounded-full flex items-center justify-center"
+                style={{
+                  backgroundColor: isCorrect
+                    ? 'rgba(57,255,136,0.2)'
+                    : 'rgba(255,69,69,0.2)',
+                  color: isCorrect ? '#39FF88' : '#FF4545',
+                }}
+              >
+                {isCorrect ? <Icons.Check className="w-6 h-6" /> : <Icons.Cross className="w-6 h-6" />}
+              </span>
+              <span
+                className="font-display text-3xl sm:text-5xl tracking-wider uppercase"
+                style={{
+                  color: isCorrect ? '#39FF88' : '#FF4545',
+                  textShadow: isCorrect
+                    ? '0 0 18px rgba(57,255,136,0.75)'
+                    : '0 0 18px rgba(255,69,69,0.75)',
+                }}
+              >
+                {isCorrect ? 'BETUL!' : 'CUBA LAGI!'}
+              </span>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    const SubScreenTopBar = ({ title, subtitle, points, playerName, onBack, themeId }) => {
+      const isClear = themeId === 'CLEAR';
+      const isClay = themeId === 'CLAY';
+
+      return (
+        <div className="w-full max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3 mb-6">
+          <button
+            type="button"
+            onClick={() => {
+              audioManager.playClickSFX();
+              onBack();
+            }}
+            className={`quest-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold tracking-wide cursor-pointer ${
+              isClear
+                ? 'bg-[#3157D5]/80 text-white'
+                : isClay
+                ? 'bg-[#A8BFA8] text-[#3E4B3A]'
+                : 'bg-gradient-to-r from-[#D96C32] to-[#F28C45] text-[#FFF4E8]'
+            }`}
+          >
+            <Icons.Back className="w-4 h-4" />
+            <span>MENU UTAMA</span>
+          </button>
+
+          <div className="text-center order-3 sm:order-2 w-full sm:w-auto">
+            <h2
+              style={{ color: themeId === 'GLASS' ? '#38271F' : undefined }}
+              className="quest-title-text font-display text-3xl sm:text-4xl tracking-wider leading-none"
+            >
+              {title}
+            </h2>
+            {subtitle && (
+              <p
+                style={{ color: themeId === 'GLASS' ? '#594033' : 'var(--text-subtitle)' }}
+                className="text-xs sm:text-sm font-medium mt-0.5"
+              >
+                {subtitle}
+              </p>
+            )}
+          </div>
+
+          <div className="glass-surface order-2 sm:order-3 px-4 py-2 rounded-xl flex items-center gap-3">
+            <div className="text-right">
+              <div
+                style={{
+                  color:
+                    themeId === 'GLASS'
+                      ? '#38271F'
+                      : themeId === 'CLAY'
+                      ? '#3E4D3A'
+                      : '#E8EDF7',
+                }}
+                className="text-xs font-extrabold tracking-wide"
+              >
+                {playerName}
+              </div>
+              <div
+                style={{
+                  color:
+                    themeId === 'GLASS'
+                      ? '#A85A2D'
+                      : themeId === 'CLAY'
+                      ? '#4A5746'
+                      : '#FFFFFF',
+                }}
+                className="font-extrabold text-sm sm:text-base flex items-center justify-end gap-1.5"
+              >
+                <Icons.Sparkles
+                  className={`w-4 h-4 ${
+                    themeId === 'GLASS' ? 'text-[#C99A52]' : 'text-amber-500'
+                  }`}
+                />
+                <span>{points} MATA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    /* =======================================================================
+       5. SCREENS: LOGIN, MAIN MENU, QUIZ, REVIEW, LEADERBOARD, THEME STORE, SETTINGS
+       ======================================================================= */
+    const LoginScreen = ({ initialName, onLoginSuccess, themeId }) => {
+      const [nameInput, setNameInput] = useState(initialName || '');
+      const [errorMsg, setErrorMsg] = useState('');
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        const trimmed = nameInput.trim();
+        if (!trimmed) {
+          audioManager.playWrongSFX();
+          setErrorMsg('Sila masukkan nama pelajar terlebih dahulu sebelum masuk.');
+          return;
+        }
+        audioManager.playClickSFX();
+        setErrorMsg('');
+        onLoginSuccess(trimmed);
+      };
+
+      const isClear = themeId === 'CLEAR';
+      const isClay = themeId === 'CLAY';
+
+      return (
+        <div className="min-h-[100svh] w-full flex items-center justify-center px-4 py-6 sm:px-6 sm:py-10">
+          <div className="screen-enter glass-surface w-full max-w-[720px] rounded-[32px] p-5 sm:p-10 md:p-14 relative overflow-hidden">
+            {/* Subtle top glass sheen & decorative corner accent */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full opacity-35 blur-2xl"
+              style={{
+                background: isClear
+                  ? 'radial-gradient(circle, #54D6E8, transparent 70%)'
+                  : isClay
+                  ? 'radial-gradient(circle, #E8D89A, transparent 70%)'
+                  : 'radial-gradient(circle, #FF963D, transparent 70%)',
+              }}
+            />
+
+            <div className="relative flex flex-col items-center text-center mb-8">
+              <div className="mb-4 p-3 rounded-3xl glass-pill shadow-sm">
+                <Icons.LogoEmblem className="w-20 h-20 sm:w-24 sm:h-24" />
+              </div>
+
+              <span
+                className={`text-[11px] sm:text-xs font-bold uppercase tracking-[0.24em] px-4 py-1.5 rounded-full mb-3 ${
+                  isClear
+                    ? 'bg-[#9ECBD9]/45 text-[#1f4859]'
+                    : isClay
+                    ? 'bg-[#E6A17D]/45 text-[#59351F]'
+                    : 'bg-[#FFE0B8]/85 text-[#59351F] border border-[#FF963D]/45'
+                }`}
+              >
+                SOLAT AUDIO QUEST
+              </span>
+
+              <h1 className="quest-title-text font-display text-5xl sm:text-7xl tracking-wider leading-none">
+                SOLAT AUDIO QUEST
+              </h1>
+
+              <p
+                style={{ color: 'var(--text-subtitle)' }}
+                className="text-sm sm:text-lg font-semibold mt-3 max-w-md"
+              >
+                Belajar, Dengar &amp; Kuasai Niat Solat
+              </p>
+
+              {/* Subtle decorative geometric divider */}
+              <div className="mt-5 flex items-center justify-center gap-2.5 opacity-70" aria-hidden="true">
+                <span className="h-px w-10 sm:w-14 bg-current" />
+                <Icons.Sparkles className="w-4 h-4" />
+                <span className="h-px w-10 sm:w-14 bg-current" />
+              </div>
+            </div>
+
+            <form onSubmit={handleSubmit} className="relative max-w-xl mx-auto space-y-5">
+              <div>
+                <div className="flex items-center justify-between mb-2.5">
+                  <label
+                    htmlFor="studentNameInput"
+                    style={{
+                      color: isClear ? '#E8EDF7' : '#38271F',
+                    }}
+                    className="block text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em]"
+                  >
+                    NAMA PELAJAR
+                  </label>
+                </div>
+                <input
+                  id="studentNameInput"
+                  type="text"
+                  value={nameInput}
+                  onChange={(e) => {
+                    setNameInput(e.target.value);
+                    if (errorMsg) setErrorMsg('');
+                  }}
+                  placeholder="Taip nama penuh anda di sini..."
+                  autoComplete="off"
+                  style={
+                    !isClear && !isClay
+                      ? {
+                          backgroundColor: 'rgba(244, 214, 181, 0.5)',
+                          color: '#38271F',
+                        }
+                      : undefined
+                  }
+                  className={`w-full h-[60px] sm:h-[64px] px-5 rounded-[20px] text-[18px] sm:text-[19px] font-bold outline-none transition-all duration-200 ${
+                    isClear
+                      ? 'bg-white/90 text-[#1b313d] border-2 border-[#9ECBD9] focus:border-[#54D6E8] focus:ring-4 focus:ring-[#54D6E8]/35 placeholder:text-[#647E8C]'
+                      : isClay
+                      ? 'bg-[#F6EBDD] text-[#38271F] border-2 border-[#D9B99B] focus:border-[#C87950] focus:ring-4 focus:ring-[#C87950]/25 placeholder:text-[#806C5E]'
+                      : 'border border-[#F28C45]/65 focus:border-[#D96C32] focus:ring-4 focus:ring-[#F7B77D]/45 placeholder:text-[#806C5E]'
+                  }`}
+                />
+                {errorMsg && (
+                  <p className="text-xs sm:text-sm font-bold mt-2 text-[#D7263D]">
+                    {errorMsg}
+                  </p>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                className={`quest-btn w-full h-[58px] sm:h-[62px] px-6 rounded-[20px] font-display text-2xl sm:text-[26px] tracking-widest uppercase cursor-pointer flex items-center justify-between ${
+                  isClear
+                    ? 'bg-gradient-to-r from-[#3157D5] to-[#54D6E8] text-white'
+                    : isClay
+                    ? 'bg-gradient-to-r from-[#A8BFA8] to-[#E8D89A] text-[#3E4B3A]'
+                    : 'bg-gradient-to-r from-[#D96C32] to-[#F28C45] text-[#FFF4E8]'
+                }`}
+              >
+                <span className="w-6" aria-hidden="true" />
+                <span>MASUK</span>
+                <Icons.ChevronRight className="w-6 h-6 shrink-0" />
+              </button>
+            </form>
+          </div>
+        </div>
+      );
+    };
+
+    const MainMenuScreen = ({
+      playerName,
+      points,
+      themeId,
+      onNavigate,
+      onOpenQuitModal,
+    }) => {
+      // Strictly vertical single-column 6-button stack inside a large centered glass panel
+      const menuItems = useMemo(() => {
+        if (themeId === 'CLAY') {
+          return [
+            {
+              id: 'QUIZ',
+              label: 'MULA',
+              icon: Icons.Play,
+              style: {
+                background: 'linear-gradient(145deg, #A8BFA8, #8FA98F)',
+                color: '#364433',
+              },
+            },
+            {
+              id: 'REVIEW',
+              label: 'ULANG KAJI',
+              icon: Icons.BookOpen,
+              style: {
+                background: 'linear-gradient(145deg, #E8D89A, #D8C47B)',
+                color: '#4A4326',
+              },
+            },
+            {
+              id: 'LEADERBOARD',
+              label: 'LEADERBOARD',
+              icon: Icons.Trophy,
+              style: {
+                background: 'linear-gradient(145deg, #B7A6C9, #9F8DB4)',
+                color: '#372E44',
+              },
+            },
+            {
+              id: 'SETTINGS',
+              label: 'SETTING',
+              icon: Icons.Settings,
+              style: {
+                background: 'linear-gradient(145deg, #F5F0E6, #E5DEC9)',
+                color: '#4A5746',
+              },
+            },
+            {
+              id: 'THEME_STORE',
+              label: 'THEME STORE',
+              icon: Icons.Palette,
+              style: {
+                background: 'linear-gradient(145deg, #E8D89A, #A8BFA8)',
+                color: '#364433',
+              },
+            },
+            {
+              id: 'QUIT',
+              label: 'QUIT',
+              icon: Icons.Quit,
+              style: {
+                background: 'linear-gradient(145deg, #BDB8B0, #A8A39B)',
+                color: '#3A3835',
+              },
+            },
+          ];
+        }
+
+        if (themeId === 'CLEAR') {
+          return [
+            {
+              id: 'QUIZ',
+              label: 'MULA',
+              icon: Icons.Play,
+              style: {
+                background: 'linear-gradient(135deg, #3157D5 0%, #54D6E8 100%)',
+                color: '#FFFFFF',
+              },
+            },
+            {
+              id: 'REVIEW',
+              label: 'ULANG KAJI',
+              icon: Icons.BookOpen,
+              style: {
+                background: 'linear-gradient(135deg, rgba(84,214,232,0.42), rgba(49,87,213,0.58))',
+                color: '#FFFFFF',
+              },
+            },
+            {
+              id: 'LEADERBOARD',
+              label: 'LEADERBOARD',
+              icon: Icons.Trophy,
+              style: {
+                background: 'linear-gradient(135deg, rgba(232,237,247,0.28), rgba(200,210,229,0.18))',
+                color: '#E8EDF7',
+              },
+            },
+            {
+              id: 'SETTINGS',
+              label: 'SETTING',
+              icon: Icons.Settings,
+              style: {
+                background: 'linear-gradient(135deg, rgba(34,43,88,0.72), rgba(49,87,213,0.38))',
+                color: '#E8EDF7',
+              },
+            },
+            {
+              id: 'THEME_STORE',
+              label: 'THEME STORE',
+              icon: Icons.Palette,
+              style: {
+                background: 'linear-gradient(135deg, rgba(84,214,232,0.55), rgba(200,210,229,0.28))',
+                color: '#FFFFFF',
+              },
+            },
+            {
+              id: 'QUIT',
+              label: 'QUIT',
+              icon: Icons.Quit,
+              style: {
+                background: 'linear-gradient(135deg, rgba(34,43,88,0.55), rgba(200,210,229,0.14))',
+                color: '#C8D2E5',
+              },
+            },
+          ];
+        }
+
+        // Sunset Glass theme button tones
+        return [
+          {
+            id: 'QUIZ',
+            label: 'MULA',
+            icon: Icons.Play,
+            style: {
+              background: 'linear-gradient(135deg, rgba(217,108,50,0.90) 0%, rgba(242,140,69,0.84) 100%)',
+              color: '#FFF4E8',
+            },
+          },
+          {
+            id: 'REVIEW',
+            label: 'ULANG KAJI',
+            icon: Icons.BookOpen,
+            style: {
+              background: 'linear-gradient(135deg, rgba(201,154,82,0.86) 0%, rgba(247,183,125,0.80) 100%)',
+              color: '#38271F',
+            },
+          },
+          {
+            id: 'LEADERBOARD',
+            label: 'LEADERBOARD',
+            icon: Icons.Trophy,
+            style: {
+              background: 'linear-gradient(135deg, rgba(169,107,59,0.90) 0%, rgba(201,154,82,0.78) 100%)',
+              color: '#FFF4E8',
+            },
+          },
+          {
+            id: 'SETTINGS',
+            label: 'SETTING',
+            icon: Icons.Settings,
+            style: {
+              background: 'linear-gradient(135deg, rgba(244,214,181,0.82) 0%, rgba(247,183,125,0.60) 100%)',
+              color: '#38271F',
+            },
+          },
+          {
+            id: 'THEME_STORE',
+            label: 'THEME STORE',
+            icon: Icons.Palette,
+            style: {
+              background: 'linear-gradient(135deg, rgba(242,140,69,0.88) 0%, rgba(247,183,125,0.80) 100%)',
+              color: '#38271F',
+            },
+          },
+          {
+            id: 'QUIT',
+            label: 'QUIT',
+            icon: Icons.Quit,
+            style: {
+              background: 'linear-gradient(135deg, rgba(168,90,59,0.88) 0%, rgba(120,66,46,0.92) 100%)',
+              color: '#F4D6B5',
+            },
+          },
+        ];
+      }, [themeId]);
+
+      const handleMenuClick = (id) => {
+        audioManager.playClickSFX();
+        if (id === 'QUIT') {
+          onOpenQuitModal();
+        } else {
+          onNavigate(id);
+        }
+      };
+
+      return (
+        <div className="min-h-[100svh] w-full flex items-center justify-center px-4 py-6 sm:px-6 sm:py-10">
+          <div className="screen-enter glass-surface w-full max-w-[820px] rounded-[34px] p-5 sm:p-10 md:p-12 flex flex-col items-center justify-center relative overflow-hidden">
+            {/* Main Menu Header: Title, Subtitle, Separate Student & Points Glass Badges */}
+            <div className="text-center w-full mb-7 sm:mb-9">
+              <h1 className="quest-title-text font-display text-5xl sm:text-7xl tracking-wider leading-none">
+                SOLAT AUDIO QUEST
+              </h1>
+              <p
+                style={{ color: 'var(--text-subtitle)' }}
+                className="text-xs sm:text-base font-semibold mt-2"
+              >
+                Dashboard Latihan Niat Solat Fardu Lima Waktu
+              </p>
+
+              <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5">
+                {/* Student Name Mini Glass Badge */}
+                <div
+                  style={{
+                    color:
+                      themeId === 'GLASS'
+                        ? '#38271F'
+                        : themeId === 'CLAY'
+                        ? '#3E4D3A'
+                        : '#E8EDF7',
+                  }}
+                  className="glass-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold"
+                >
+                  <Icons.UserBadge className="w-4 h-4 shrink-0 opacity-80" />
+                  <span>{playerName}</span>
+                </div>
+
+                {/* Accumulated Points Mini Glass Badge */}
+                <div
+                  style={{
+                    color:
+                      themeId === 'GLASS'
+                        ? '#38271F'
+                        : themeId === 'CLAY'
+                        ? '#3E4D3A'
+                        : '#FFFFFF',
+                  }}
+                  className="glass-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold"
+                >
+                  <Icons.Trophy
+                    className={`w-4 h-4 shrink-0 ${
+                      themeId === 'GLASS' ? 'text-[#A85A2D]' : 'text-amber-500'
+                    }`}
+                  />
+                  <span style={{ color: themeId === 'GLASS' ? '#A85A2D' : undefined }}>
+                    {points} Mata
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Strictly Vertical Single-Column Menu Stack */}
+            <nav
+              aria-label="Menu Utama"
+              className="w-full max-w-[460px] flex flex-col items-stretch justify-center gap-3.5 sm:gap-4"
+            >
+              {menuItems.map((item, idx) => {
+                const IconComp = item.icon;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleMenuClick(item.id)}
+                    style={{
+                      ...item.style,
+                      animationDelay: `${idx * 55}ms`,
+                    }}
+                    className="menu-item-stagger quest-btn w-full min-h-[58px] sm:min-h-[68px] py-3.5 px-5 sm:px-6 rounded-[18px] font-display text-2xl sm:text-[26px] tracking-wider uppercase cursor-pointer flex items-center justify-between gap-3"
+                  >
+                    <span className="flex items-center gap-3.5">
+                      <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                        <IconComp className="w-5 h-5" />
+                      </span>
+                      <span>{item.label}</span>
+                    </span>
+                    <Icons.ChevronRight className="w-5 h-5 opacity-80 shrink-0" />
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
+        </div>
+      );
+    };
+
+    const QuizScreen = ({
+      playerName,
+      points,
+      themeId,
+      audioError,
+      onAwardPoints,
+      onRecordQuizResult,
+      onBackToMenu,
+    }) => {
+      // Build a shuffled round covering all 5 prayers once per round
+      const createRoundQueue = () => {
+        const copy = [...PRAYER_ORDER];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      };
+
+      const [queue, setQueue] = useState(() => createRoundQueue());
+      const [currentIndex, setCurrentIndex] = useState(0);
+      const [roundScore, setRoundScore] = useState(0);
+      const [correctCount, setCorrectCount] = useState(0);
+      const [questionAnswered, setQuestionAnswered] = useState(false);
+      const [selectedAnswer, setSelectedAnswer] = useState(null);
+      const [isCurrentCorrect, setIsCurrentCorrect] = useState(null);
+      const [impact, setImpact] = useState(null);
+      const [shakeScreen, setShakeScreen] = useState(false);
+      const [audioState, setAudioState] = useState('idle');
+      const [isFinished, setIsFinished] = useState(false);
+
+      const transitionTimerRef = useRef(null);
+      const nextQuestionTimerRef = useRef(null);
+      const scoreAwardedForQuestionRef = useRef(false);
+
+      const currentPrayerKey = queue[currentIndex];
+      const currentPrayer = AUDIO_CONFIG.prayers[currentPrayerKey];
+
+      const clearAllTimers = () => {
+        if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+        if (nextQuestionTimerRef.current) clearTimeout(nextQuestionTimerRef.current);
+      };
+
+      // Subscribe to audio player events
+      useEffect(() => {
+        const unsub = audioManager.onPrayerStateChange((state) => {
+          setAudioState(state);
+        });
+        return () => unsub();
+      }, []);
+
+      // Trigger audio automatically whenever currentIndex or queue changes (unless finished)
+      useEffect(() => {
+        if (isFinished) return;
+        scoreAwardedForQuestionRef.current = false;
+        setQuestionAnswered(false);
+        setSelectedAnswer(null);
+        setIsCurrentCorrect(null);
+
+        const playTimer = setTimeout(() => {
+          audioManager.playPrayerAudio(queue[currentIndex], true);
+        }, 180);
+
+        return () => {
+          clearTimeout(playTimer);
+          audioManager.stopPrayerAudio(false);
+        };
+      }, [currentIndex, queue, isFinished]);
+
+      useEffect(() => {
+        return () => {
+          clearAllTimers();
+          audioManager.stopPrayerAudio(true);
+        };
+      }, []);
+
+      const handleSelectAnswer = (choiceKey) => {
+        if (questionAnswered || isFinished) return;
+        if (scoreAwardedForQuestionRef.current) return;
+
+        scoreAwardedForQuestionRef.current = true;
+        setQuestionAnswered(true);
+        setSelectedAnswer(choiceKey);
+
+        // Stop current prayer recitation so feedback SFX is crisp and clear
+        audioManager.stopPrayerAudio(false);
+
+        const right = choiceKey === currentPrayerKey;
+        setIsCurrentCorrect(right);
+
+        if (right) {
+          audioManager.playCorrectSFX();
+          setRoundScore((prev) => prev + 10);
+          setCorrectCount((prev) => prev + 1);
+          onAwardPoints(10);
+          setImpact({ type: 'CORRECT', key: Date.now() });
+          setShakeScreen(true);
+          setTimeout(() => setShakeScreen(false), 450);
+        } else {
+          audioManager.playWrongSFX();
+          setImpact({ type: 'WRONG', key: Date.now() });
+          setShakeScreen(true);
+          setTimeout(() => setShakeScreen(false), 450);
+        }
+
+        // Feedback duration: ~1.0s, then brief 0.35s transition to next question or results
+        transitionTimerRef.current = setTimeout(() => {
+          setImpact(null);
+        }, 950);
+
+        nextQuestionTimerRef.current = setTimeout(() => {
+          if (currentIndex + 1 < queue.length) {
+            setCurrentIndex((prev) => prev + 1);
+          } else {
+            const finalEarned = right ? roundScore + 10 : roundScore;
+            const finalCorrect = right ? correctCount + 1 : correctCount;
+            setIsFinished(true);
+            onRecordQuizResult({
+              score: finalEarned,
+              correctCount: finalCorrect,
+              totalQuestions: queue.length,
+            });
+            if (
+              audioManager.settings.bgmEnabled &&
+              !audioManager.isTabHidden
+            ) {
+              audioManager.fadeInBackgroundMusic(900);
+            }
+          }
+        }, 1250);
+      };
+
+      const handleRestartRound = () => {
+        clearAllTimers();
+        audioManager.playClickSFX();
+        setRoundScore(0);
+        setCorrectCount(0);
+        setCurrentIndex(0);
+        setIsFinished(false);
+        setQueue(createRoundQueue());
+      };
+
+      const isPlayingPrayer = audioState === 'playing';
+      const isClear = themeId === 'CLEAR';
+      const isClay = themeId === 'CLAY';
+
+      if (isFinished) {
+        const percentage = Math.round((correctCount / queue.length) * 100);
+        return (
+          <div className="min-h-[100svh] w-full px-4 py-6 flex flex-col justify-between">
+            <SubScreenTopBar
+              title="KEPUTUSAN KUIZ"
+              subtitle="Pusingan Niat Solat Lima Waktu Selesai"
+              points={points}
+              playerName={playerName}
+              onBack={onBackToMenu}
+              themeId={themeId}
+            />
+
+            <div className="w-full max-w-xl mx-auto my-auto glass-surface rounded-3xl p-6 sm:p-8 text-center">
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-4 bg-amber-400/20 text-amber-300">
+                <Icons.Trophy className="w-9 h-9" />
+              </div>
+
+              <h3 className="quest-title-text font-display text-4xl sm:text-5xl tracking-wide">
+                TAHNIAH, {playerName}!
+              </h3>
+              <p className="text-sm opacity-85 mt-1">
+                Anda telah menyelesaikan kesemua {queue.length} waktu solat fardu.
+              </p>
+
+              <div className="grid grid-cols-3 gap-3 my-6">
+                <div className="p-3.5 rounded-2xl bg-white/10 border border-white/15">
+                  <div className="text-xs opacity-75">SKOR PUSINGAN</div>
+                  <div className="font-display text-3xl mt-0.5">{roundScore}</div>
+                </div>
+                <div className="p-3.5 rounded-2xl bg-white/10 border border-white/15">
+                  <div className="text-xs opacity-75">JAWAPAN BETUL</div>
+                  <div className="font-display text-3xl mt-0.5">
+                    {correctCount}/{queue.length}
+                  </div>
+                </div>
+                <div className="p-3.5 rounded-2xl bg-white/10 border border-white/15">
+                  <div className="text-xs opacity-75">KETEPATAN</div>
+                  <div className="font-display text-3xl mt-0.5">{percentage}%</div>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <button
+                  type="button"
+                  onClick={handleRestartRound}
+                  className={`quest-btn px-6 py-3.5 rounded-2xl font-display text-xl tracking-wider uppercase cursor-pointer flex items-center justify-center gap-2 ${
+                    isClear
+                      ? 'bg-[#3157D5] text-white'
+                      : isClay
+                      ? 'bg-[#A8BFA8] text-[#364433]'
+                      : 'bg-gradient-to-r from-[#C96B35] to-[#F29A52] text-[#FFFDF8]'
+                  }`}
+                >
+                  <Icons.Replay className="w-5 h-5" />
+                  <span>MAIN SEMULA</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    audioManager.playClickSFX();
+                    onBackToMenu();
+                  }}
+                  className="quest-btn px-6 py-3.5 rounded-2xl font-display text-xl tracking-wider uppercase cursor-pointer bg-white/15"
+                >
+                  MENU UTAMA
+                </button>
+              </div>
+            </div>
+
+            <div className="h-4" />
+          </div>
+        );
+      }
+
+      const progressPct = ((currentIndex + (questionAnswered ? 1 : 0.35)) / queue.length) * 100;
+
+      return (
+        <div
+          className={`min-h-[100svh] w-full px-4 py-5 sm:py-6 flex flex-col justify-between ${
+            shakeScreen ? 'animate-screen-shake' : ''
+          }`}
+        >
+          <PowerImpactOverlay impact={impact} />
+
+          <SubScreenTopBar
+            title="MOD MULA – KUIZ AUDIO"
+            subtitle="Dengar bacaan niat & pilih waktu solat yang tepat"
+            points={points}
+            playerName={playerName}
+            onBack={onBackToMenu}
+            themeId={themeId}
+          />
+
+          <div className="w-full max-w-2xl mx-auto my-auto space-y-5">
+            {/* Question Number & Progress Bar */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-xs sm:text-sm font-bold tracking-wide">
+                <span>
+                  SOALAN {currentIndex + 1} / {queue.length}
+                </span>
+                <span className="inline-flex items-center gap-1 text-emerald-400">
+                  +10 MATA / BETUL
+                </span>
+              </div>
+              <div className="w-full h-2.5 rounded-full overflow-hidden bg-black/20">
+                <div
+                  style={{ width: `${Math.min(100, progressPct)}%` }}
+                  className="h-full rounded-full transition-all duration-300 bg-gradient-to-r from-[#C96B35] via-[#F29A52] to-[#E9AE55]"
+                />
+              </div>
+            </div>
+
+            {/* Central Audio Card */}
+            <div className="glass-surface rounded-3xl p-5 sm:p-7 text-center relative">
+              <div className="text-xs uppercase tracking-[0.2em] font-bold opacity-75 mb-2">
+                AUDIO NIAT SOLAT
+              </div>
+
+              <WaveformVisualizer
+                isPlaying={isPlayingPrayer}
+                activeThemeId={themeId}
+              />
+
+              <p className="text-xs sm:text-sm opacity-80 mt-2">
+                {isPlayingPrayer
+                  ? 'Audio sedang dimainkan...'
+                  : audioState === 'paused'
+                  ? 'Audio dijeda'
+                  : 'Tekan Play atau Replay untuk mendengar semula'}
+              </p>
+
+              {audioError && (
+                <div className="mt-3 p-3 rounded-2xl bg-rose-950/75 border border-rose-400/50 text-rose-200 text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-between gap-2">
+                  <span>Audio tidak dapat dimainkan. Sila cuba lagi.</span>
+                  <button
+                    type="button"
+                    onClick={() => audioManager.playPrayerAudio(currentPrayerKey, true)}
+                    className="px-3 py-1.5 rounded-xl bg-rose-500 text-white font-bold text-xs cursor-pointer shrink-0"
+                  >
+                    CUBA SEMULA
+                  </button>
+                </div>
+              )}
+
+              {/* Play, Pause, Replay Controls */}
+              <div className="mt-5 flex items-center justify-center gap-3">
+                <button
+                  type="button"
+                  disabled={questionAnswered}
+                  onClick={() => {
+                    audioManager.playClickSFX();
+                    audioManager.playPrayerAudio(currentPrayerKey, false);
+                  }}
+                  className={`quest-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-45 ${
+                    isClear
+                      ? 'bg-[#3157D5] text-white'
+                      : isClay
+                      ? 'bg-[#A8BFA8] text-[#364433]'
+                      : 'bg-gradient-to-r from-[#FF963D] to-[#F47B35] text-[#FFF2E3]'
+                  }`}
+                >
+                  <Icons.Play className="w-4 h-4" />
+                  <span>Play</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={questionAnswered || !isPlayingPrayer}
+                  onClick={() => {
+                    audioManager.playClickSFX();
+                    audioManager.pausePrayerAudio();
+                  }}
+                  className="quest-btn glass-pill px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-45"
+                >
+                  <Icons.Pause className="w-4 h-4" />
+                  <span>Pause</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={questionAnswered}
+                  onClick={() => {
+                    audioManager.playClickSFX();
+                    audioManager.playPrayerAudio(currentPrayerKey, true);
+                  }}
+                  className="quest-btn glass-pill px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-45"
+                >
+                  <Icons.Play className="w-4 h-4" />
+                  <span>Play</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={questionAnswered || !isPlayingPrayer}
+                  onClick={() => {
+                    audioManager.playClickSFX();
+                    audioManager.pausePrayerAudio();
+                  }}
+                  className="quest-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-45 bg-white/15"
+                >
+                  <Icons.Pause className="w-4 h-4" />
+                  <span>Pause</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={questionAnswered}
+                  onClick={() => {
+                    audioManager.playClickSFX();
+                    audioManager.playPrayerAudio(currentPrayerKey, true);
+                  }}
+                  className="quest-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-45 bg-white/15"
+                >
+                  <Icons.Replay className="w-4 h-4" />
+                  <span>Replay</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Five Prayer Choices */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {PRAYER_ORDER.map((prayerKey) => {
+                const isSelected = selectedAnswer === prayerKey;
+                const isRightAnswer = prayerKey === currentPrayerKey;
+
+                let extraHighlight = '';
+                if (questionAnswered) {
+                  if (isRightAnswer) {
+                    extraHighlight =
+                      'ring-2 ring-[#39FF88] shadow-[0_0_24px_rgba(57,255,136,0.55)] bg-emerald-600/35 text-white';
+                  } else if (isSelected && !isCurrentCorrect) {
+                    extraHighlight =
+                      'animate-wrong-jolt ring-2 ring-[#FF4545] shadow-[0_0_24px_rgba(255,69,69,0.55)] bg-rose-600/35 text-white';
+                  } else {
+                    extraHighlight = 'opacity-50';
+                  }
+                }
+
+                return (
+                  <button
+                    key={prayerKey}
+                    type="button"
+                    disabled={questionAnswered}
+                    onClick={() => handleSelectAnswer(prayerKey)}
+                    className={`quest-btn glass-surface py-3.5 px-4 rounded-2xl font-display text-2xl tracking-wider cursor-pointer disabled:cursor-not-allowed flex items-center justify-center gap-2 ${extraHighlight}`}
+                  >
+                    <span>{prayerKey}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="h-3" />
+        </div>
+      );
+    };
+
+    const ReviewScreen = ({ playerName, points, themeId, audioError, onBackToMenu }) => {
+      const [activePrayerId, setActivePrayerId] = useState(null);
+      const [playerStatus, setPlayerStatus] = useState('idle');
+      const [expandedId, setExpandedId] = useState(null);
+
+      // Keep BGM OFF by default while in Revision mode so prayer recitations stay crystal clear
+      useEffect(() => {
+        audioManager.stopBackgroundMusic();
+        const unsub = audioManager.onPrayerStateChange((state) => {
+          setPlayerStatus(state);
+          if (state === 'ended' || state === 'stopped' || state === 'error') {
+            setActivePrayerId(null);
+          }
+        });
+        return () => {
+          unsub();
+          audioManager.stopPrayerAudio(false);
+        };
+      }, []);
+
+      const handlePlay = (e, id) => {
+        e.stopPropagation();
+        audioManager.playClickSFX();
+        setActivePrayerId(id);
+        audioManager.playPrayerAudio(id, false);
+      };
+
+      const handlePause = (e) => {
+        e.stopPropagation();
+        audioManager.playClickSFX();
+        audioManager.pausePrayerAudio();
+      };
+
+      const handleReplay = (e, id) => {
+        e.stopPropagation();
+        audioManager.playClickSFX();
+        setActivePrayerId(id);
+        audioManager.playPrayerAudio(id, true);
+      };
+
+      const handleToggleCard = (id) => {
+        audioManager.playClickSFX();
+        setExpandedId((prev) => (prev === id ? null : id));
+      };
+
+      const isClear = themeId === 'CLEAR';
+      const isClay = themeId === 'CLAY';
+
+      return (
+        <div className="min-h-[100svh] w-full px-4 py-6">
+          <SubScreenTopBar
+            title="MOD ULANG KAJI"
+            subtitle="Tekan mana-mana bahagian kad untuk memaparkan teks niat"
+            points={points}
+            playerName={playerName}
+            onBack={onBackToMenu}
+            themeId={themeId}
+          />
+
+          {audioError && (
+            <div className="w-full max-w-4xl mx-auto mb-4 p-3.5 rounded-2xl bg-rose-950/80 border border-rose-400/50 text-rose-200 text-xs sm:text-sm flex items-center justify-between gap-3">
+              <span>Audio tidak dapat dimainkan. Sila cuba lagi.</span>
+              {activePrayerId && (
+                <button
+                  type="button"
+                  onClick={(e) => handleReplay(e, activePrayerId)}
+                  className="px-3 py-1.5 rounded-xl bg-rose-500 text-white font-bold text-xs cursor-pointer shrink-0"
+                >
+                  CUBA SEMULA
+                </button>
+              )}
+            </div>
+          )}
+
+          <div className="w-full max-w-4xl mx-auto space-y-4">
+            {PRAYER_ORDER.map((key, idx) => {
+              const item = AUDIO_CONFIG.prayers[key];
+              const isThisActive = activePrayerId === key;
+              const isThisPlaying = isThisActive && playerStatus === 'playing';
+              const isExpanded = expandedId === key;
+
+              return (
+                <div
+                  key={key}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => handleToggleCard(key)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleToggleCard(key);
+                    }
+                  }}
+                  className={`glass-surface rounded-3xl p-5 sm:p-6 transition-all cursor-pointer select-none ${
+                    isExpanded
+                      ? 'ring-2 ring-amber-400 scale-[1.01]'
+                      : 'hover:scale-[1.005]'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={`w-9 h-9 rounded-xl font-display text-lg flex items-center justify-center font-bold ${
+                          isClear
+                            ? 'bg-[#3157D5]/55 text-white'
+                            : isClay
+                            ? 'bg-[#B7A6C9]/65 text-[#372E44]'
+                            : 'bg-[#FF963D]/30 text-[#59351F] border border-[#FF963D]/40'
+                        }`}
+                      >
+                        {idx + 1}
+                      </span>
+                      <div>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h3
+                            style={{ color: 'var(--text-title)' }}
+                            className="font-display text-2xl sm:text-3xl tracking-wide"
+                          >
+                            {item.label}
+                          </h3>
+                          {isThisPlaying && (
+                            <span className="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-800 border border-emerald-600/30">
+                              Sedang Dimainkan
+                            </span>
+                          )}
+                        </div>
+                        <p
+                          style={{ color: 'var(--text-muted)' }}
+                          className="text-xs font-medium"
+                        >
+                          {isExpanded
+                            ? `${item.malayName} • Tekan kad untuk tutup`
+                            : 'Tekan kad untuk lihat niat'}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Audio Controls stop propagation so clicking Play/Pause/Replay does not toggle expand */}
+                    <div
+                      className="flex items-center gap-2"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <button
+                        type="button"
+                        onClick={(e) => handlePlay(e, key)}
+                        className={`quest-btn px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer ${
+                          isClear
+                            ? 'bg-[#3157D5] text-white'
+                            : isClay
+                            ? 'bg-[#A8BFA8] text-[#364433]'
+                            : 'bg-gradient-to-r from-[#FF963D] to-[#F47B35] text-[#FFF2E3]'
+                        }`}
+                      >
+                        <Icons.Play className="w-3.5 h-3.5" />
+                        <span>Play</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        disabled={!isThisPlaying}
+                        onClick={handlePause}
+                        className="quest-btn glass-pill px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer disabled:opacity-40"
+                      >
+                        <Icons.Pause className="w-3.5 h-3.5" />
+                        <span>Pause</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={(e) => handleReplay(e, key)}
+                        className="quest-btn glass-pill px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer"
+                      >
+                        <Icons.Replay className="w-3.5 h-3.5" />
+                        <span>Replay</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Waveform */}
+                  <div className="mt-3" onClick={(e) => e.stopPropagation()}>
+                    <WaveformVisualizer
+                      isPlaying={isThisPlaying}
+                      activeThemeId={themeId}
+                      compact
+                    />
+                  </div>
+
+                  {/* Expandable Arabic & Malay Meaning */}
+                  {isExpanded && (
+                    <div className="mt-4 pt-4 border-t border-[#59351F]/15 space-y-2.5">
+                      <p
+                        dir="rtl"
+                        lang="ar"
+                        style={{ color: isClear ? '#FFFFFF' : '#3D281D' }}
+                        className="font-arabic text-2xl sm:text-3xl leading-loose text-right font-bold"
+                      >
+                        {item.arabic}
+                      </p>
+                      <p
+                        style={{ color: 'var(--text-muted)' }}
+                        className="text-xs italic font-medium"
+                      >
+                        {item.transliteration}
+                      </p>
+                      <p
+                        style={{ color: 'var(--text-main)' }}
+                        className="text-sm font-semibold leading-relaxed"
+                      >
+                        <span style={{ color: 'var(--text-title)' }} className="font-extrabold">
+                          Maksud:{' '}
+                        </span>
+                        {item.meaning}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      );
+    };
+
+    const LeaderboardScreen = ({ playerName, points, entries, themeId, onBackToMenu }) => {
+      const sortedEntries = useMemo(() => {
+        return [...entries].sort((a, b) => b.points - a.points);
+      }, [entries]);
+
+      const getMedalStyle = (rankIdx) => {
+        if (rankIdx === 0) {
+          return {
+            label: 'TOP 1 • GOLD',
+            badgeClass: 'bg-[#EFAE45]/30 text-[#59351F] border-[#EFAE45]',
+            iconColor: '#D97706',
+          };
+        }
+        if (rankIdx === 1) {
+          return {
+            label: 'TOP 2 • SILVER',
+            badgeClass: 'bg-slate-200/60 text-[#3D281D] border-slate-400/50',
+            iconColor: '#64748B',
+          };
+        }
+        if (rankIdx === 2) {
+          return {
+            label: 'TOP 3 • BRONZE',
+            badgeClass: 'bg-[#FFB477]/45 text-[#59351F] border-[#F47B35]/50',
+            iconColor: '#C96B35',
+          };
+        }
+        return {
+          label: `KEDUDUKAN #${rankIdx + 1}`,
+          badgeClass: 'glass-pill border-transparent',
+          iconColor: 'currentColor',
+        };
+      };
+
+      return (
+        <div className="min-h-[100svh] w-full px-4 py-6">
+          <SubScreenTopBar
+            title="LEADERBOARD"
+            subtitle="Rekod markah pelajar tersimpan secara tempatan"
+            points={points}
+            playerName={playerName}
+            onBack={onBackToMenu}
+            themeId={themeId}
+          />
+
+          <div className="w-full max-w-2xl mx-auto space-y-3">
+            {sortedEntries.length === 0 ? (
+              <div className="glass-surface rounded-3xl p-8 text-center">
+                <p className="text-sm font-medium">
+                  Belum ada rekod skor disimpan. Main MOD MULA untuk mencatat markah pertama anda!
+                </p>
+              </div>
+            ) : (
+              sortedEntries.map((entry, idx) => {
+                const medal = getMedalStyle(idx);
+                const isCurrentPlayer = entry.name === playerName;
+
+                return (
+                  <div
+                    key={`${entry.name}-${idx}`}
+                    className={`glass-surface rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 transition-transform ${
+                      isCurrentPlayer ? 'ring-2 ring-[#F47B35]' : ''
+                    }`}
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <div
+                        className="glass-pill w-11 h-11 rounded-2xl font-display text-2xl flex items-center justify-center shrink-0"
+                        style={{ color: medal.iconColor }}
+                      >
+                        {idx < 3 ? <Icons.Trophy className="w-6 h-6" /> : `#${idx + 1}`}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span
+                            style={{ color: 'var(--text-title)' }}
+                            className="font-extrabold text-base sm:text-lg truncate"
+                          >
+                            {entry.name}
+                          </span>
+                          {isCurrentPlayer && (
+                            <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#FF963D]/30 text-[#59351F] border border-[#F47B35]/40">
+                              ANDA
+                            </span>
+                          )}
+                        </div>
+                        <span
+                          className={`inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full border mt-1 ${medal.badgeClass}`}
+                        >
+                          {medal.label}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="text-right shrink-0">
+                      <div
+                        style={{ color: 'var(--text-title)' }}
+                        className="font-display text-3xl sm:text-4xl leading-none"
+                      >
+                        {entry.points}
+                      </div>
+                      <div
+                        style={{ color: 'var(--text-muted)' }}
+                        className="text-[11px] font-bold uppercase tracking-wider"
+                      >
+                        MATA
+                      </div>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+        </div>
+      );
+    };
+
+    const ThemeStoreScreen = ({
+      playerName,
+      points,
+      activeThemeId,
+      unlockedThemes,
+      onUnlockTheme,
+      onApplyTheme,
+      onBackToMenu,
+    }) => {
+      const [previewThemeId, setPreviewThemeId] = useState(activeThemeId);
+      const [storeMessage, setStoreMessage] = useState('');
+
+      const themeList = Object.values(THEMES);
+      const previewSpec = THEMES[previewThemeId] || THEMES.GLASS;
+
+      const handleUnlock = (theme) => {
+        if (unlockedThemes.includes(theme.id)) {
+          setStoreMessage(`Tema ${theme.name} telah dibuka sebelum ini.`);
+          return;
+        }
+        if (points < theme.price) {
+          audioManager.playWrongSFX();
+          setStoreMessage(
+            `Mata tidak mencukupi untuk membuka ${theme.name} (${theme.price} mata diperlukan).`
+          );
+          return;
+        }
+        audioManager.playUnlockSFX();
+        onUnlockTheme(theme.id, theme.price);
+        setPreviewThemeId(theme.id);
+        setStoreMessage(`Tema ${theme.name} berjaya dibuka!`);
+      };
+
+      const handleApply = (themeId) => {
+        if (!unlockedThemes.includes(themeId)) {
+          audioManager.playWrongSFX();
+          setStoreMessage('Sila buka kunci tema ini terlebih dahulu.');
+          return;
+        }
+        audioManager.playClickSFX();
+        onApplyTheme(themeId);
+        setStoreMessage(`Tema ${themeId} kini digunakan pada seluruh aplikasi.`);
+      };
+
+      const isClear = activeThemeId === 'CLEAR';
+      const isClay = activeThemeId === 'CLAY';
+
+      return (
+        <div className="min-h-[100svh] w-full px-4 py-6">
+          <SubScreenTopBar
+            title="THEME STORE"
+            subtitle="Pratonton, buka kunci & gunakan tema material berbeza"
+            points={points}
+            playerName={playerName}
+            onBack={onBackToMenu}
+            themeId={activeThemeId}
+          />
+
+          <div className="w-full max-w-5xl mx-auto space-y-6">
+            {storeMessage && (
+              <div className="glass-surface rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold text-center">
+                {storeMessage}
+              </div>
+            )}
+
+            {/* Live Preview Box */}
+            <div className="glass-surface rounded-3xl p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span className="text-xs font-bold uppercase tracking-widest opacity-75">
+                  PRATONTON TEMA: {previewSpec.name}
+                </span>
+                <span className="text-xs font-bold px-3 py-1 rounded-full bg-white/15">
+                  {previewSpec.tagline}
+                </span>
+              </div>
+
+              <div
+                className={`${previewSpec.cssClass} rounded-2xl p-5`}
+                style={{ background: 'var(--bg-gradient)', color: 'var(--text-main)' }}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <h4 className="quest-title-text font-display text-3xl tracking-wide">
+                      SOLAT AUDIO QUEST — {previewSpec.name}
+                    </h4>
+                    <p className="text-xs sm:text-sm opacity-85 mt-1 max-w-xl">
+                      {previewSpec.description}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {previewSpec.swatches.map((hex) => (
+                      <span
+                        key={hex}
+                        style={{ backgroundColor: hex }}
+                        className="w-7 h-7 rounded-full border-2 border-white/70 shadow"
+                        title={hex}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Theme Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {themeList.map((theme) => {
+                const isUnlocked = unlockedThemes.includes(theme.id);
+                const isApplied = activeThemeId === theme.id;
+                const canAfford = points >= theme.price;
+
+                return (
+                  <div
+                    key={theme.id}
+                    className={`glass-surface rounded-3xl p-5 flex flex-col justify-between ${
+                      isApplied ? 'ring-2 ring-amber-400' : ''
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <h3 className="font-display text-3xl tracking-wider">
+                          {theme.name}
+                        </h3>
+                        <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/15">
+                          {isUnlocked ? 'UNLOCKED' : 'LOCKED'}
+                        </span>
+                      </div>
+
+                      <div className="text-sm font-extrabold mb-2">
+                        {theme.price === 0 ? 'PERCUMA' : `${theme.price} MATA`}
+                      </div>
+
+                      <p className="text-xs opacity-80 leading-relaxed mb-4">
+                        {theme.description}
+                      </p>
+
+                      <div className="flex items-center gap-2 mb-5">
+                        {theme.swatches.map((c) => (
+                          <span
+                            key={c}
+                            style={{ backgroundColor: c }}
+                            className="w-6 h-6 rounded-lg border border-white/50"
+                          />
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          audioManager.playClickSFX();
+                          setPreviewThemeId(theme.id);
+                        }}
+                        className="quest-btn glass-pill w-full py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer"
+                      >
+                        Preview
+                      </button>
+
+                      {!isUnlocked ? (
+                        <button
+                          type="button"
+                          disabled={!canAfford}
+                          onClick={() => handleUnlock(theme)}
+                          className={`quest-btn w-full py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer disabled:opacity-45 flex items-center justify-center gap-1.5 ${
+                            isClear
+                              ? 'bg-[#3157D5] text-white'
+                              : isClay
+                              ? 'bg-[#A8BFA8] text-[#364433]'
+                              : 'bg-gradient-to-r from-[#FF963D] to-[#F47B35] text-[#FFF2E3]'
+                          }`}
+                        >
+                          <Icons.Lock className="w-3.5 h-3.5" />
+                          <span>Unlock ({theme.price} Mata)</span>
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => handleApply(theme.id)}
+                          className={`quest-btn w-full py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer ${
+                            isApplied
+                              ? 'bg-emerald-500/25 text-emerald-950 border border-emerald-600/40'
+                              : isClear
+                              ? 'bg-[#3157D5] text-white'
+                              : isClay
+                              ? 'bg-[#E8D89A] text-[#4A4326]'
+                              : 'bg-gradient-to-r from-[#FF963D] to-[#F47B35] text-[#FFF2E3]'
+                          }`}
+                        >
+                          {isApplied ? 'Sedang Digunakan' : 'Apply Tema'}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    const SettingsScreen = ({
+      playerName,
+      points,
+      settings,
+      themeId,
+      onSaveSettings,
+      onResetSettings,
+      onBackToMenu,
+    }) => {
+      const [draft, setDraft] = useState(settings);
+      const [savedBanner, setSavedBanner] = useState('');
+      const [confirmResetOpen, setConfirmResetOpen] = useState(false);
+
+      useEffect(() => {
+        setDraft(settings);
+      }, [settings]);
+
+      const handleApplyAndSave = () => {
+        audioManager.playClickSFX();
+        onSaveSettings(draft);
+        setSavedBanner('Tetapan berjaya disimpan ke LocalStorage.');
+        setTimeout(() => setSavedBanner(''), 2500);
+      };
+
+      const handleConfirmReset = () => {
+        audioManager.playClickSFX();
+        setConfirmResetOpen(false);
+        setDraft(DEFAULT_SETTINGS);
+        onResetSettings();
+        setSavedBanner('Tetapan telah ditetapkan semula ke nilai lalai.');
+        setTimeout(() => setSavedBanner(''), 2500);
+      };
+
+      const handleToggleFullscreen = async () => {
+        audioManager.playClickSFX();
+        try {
+          if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+          } else {
+            await document.exitFullscreen();
+          }
+        } catch (err) {
+          setSavedBanner('Fullscreen tidak disokong dalam konteks iframe atau browser semasa.');
+        }
+      };
+
+      const isClear = themeId === 'CLEAR';
+      const isClay = themeId === 'CLAY';
+
+      return (
+        <div className="min-h-[100svh] w-full px-4 py-6">
+          <SubScreenTopBar
+            title="SETTING"
+            subtitle="Kawalan paparan, kesan bunyi (SFX) & muzik latar (BGM)"
+            points={points}
+            playerName={playerName}
+            onBack={onBackToMenu}
+            themeId={themeId}
+          />
+
+          <div className="w-full max-w-3xl mx-auto space-y-4">
+            {savedBanner && (
+              <div className="glass-surface rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold text-center text-emerald-300">
+                {savedBanner}
+              </div>
+            )}
+
+            {/* Display Settings */}
+            <div className="glass-surface rounded-3xl p-5 sm:p-6 space-y-4">
+              <div className="flex items-center justify-between flex-wrap gap-2">
+                <h3 className="font-display text-2xl tracking-wider">DISPLAY</h3>
+                <button
+                  type="button"
+                  onClick={handleToggleFullscreen}
+                  className="quest-btn px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer bg-white/15"
+                >
+                  <Icons.Fullscreen className="w-3.5 h-3.5" />
+                  <span>Fullscreen</span>
+                </button>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider opacity-80 mb-2">
+                  Resolusi Paparan
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {[
+                    { id: 'auto', label: 'Auto Resolution' },
+                    { id: '1280x720', label: '1280 × 720' },
+                    { id: '1366x768', label: '1366 × 768' },
+                    { id: '1920x1080', label: '1920 × 1080' },
+                  ].map((res) => (
+                    <button
+                      key={res.id}
+                      type="button"
+                      onClick={() => {
+                        audioManager.playClickSFX();
+                        setDraft((prev) => ({ ...prev, resolution: res.id }));
+                      }}
+                      className={`py-2.5 px-3 rounded-xl text-xs font-bold cursor-pointer border transition-all ${
+                        draft.resolution === res.id
+                          ? 'bg-amber-400/25 border-amber-400 ring-1 ring-amber-400'
+                          : 'bg-white/10 border-white/15 opacity-80'
+                      }`}
+                    >
+                      {res.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-xs font-bold mb-1.5">
+                  <span>UI SCALING</span>
+                  <span>{draft.uiScale}%</span>
+                </div>
+                <input
+                  type="range"
+                  min="85"
+                  max="115"
+                  step="5"
+                  value={draft.uiScale}
+                  onChange={(e) =>
+                    setDraft((prev) => ({ ...prev, uiScale: Number(e.target.value) }))
+                  }
+                  className="w-full accent-[#F29A52] cursor-pointer"
+                />
+              </div>
+            </div>
+
+            {/* Sound Effects Settings */}
+            <div className="glass-surface rounded-3xl p-5 sm:p-6 space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <h3 className="font-display text-2xl tracking-wider">SOUND EFFECTS</h3>
+                  <p className="text-xs opacity-75">Bunyi butang, jawapan betul &amp; salah</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const prevEnabled = audioManager.settings.sfxEnabled;
+                      const prevVol = audioManager.settings.sfxVolume;
+                      audioManager.updateSettings({
+                        sfxEnabled: draft.sfxEnabled,
+                        sfxVolume: draft.sfxVolume,
+                      });
+                      audioManager.playClickSFX();
+                      audioManager.updateSettings({
+                        sfxEnabled: prevEnabled,
+                        sfxVolume: prevVol,
+                      });
+                    }}
+                    className="quest-btn px-3 py-2 rounded-xl text-xs font-bold cursor-pointer bg-white/15"
+                  >
+                    Uji Bunyi
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDraft((prev) => ({ ...prev, sfxEnabled: !prev.sfxEnabled }))
+                    }
+                    className={`px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer ${
+                      draft.sfxEnabled
+                        ? 'bg-emerald-500/30 text-emerald-200 border border-emerald-400/50'
+                        : 'bg-white/10 opacity-70'
+                    }`}
+                  >
+                    {draft.sfxEnabled ? 'ON' : 'OFF'}
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-xs font-bold mb-1.5">
+                  <span>SFX VOLUME</span>
+                  <span>{Math.round(draft.sfxVolume * 100)}%</span>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.05"
+                  value={draft.sfxVolume}
+                  onChange={(e) =>
+                    setDraft((prev) => ({ ...prev, sfxVolume: Number(e.target.value) }))
+                  }
+                  className="w-full accent-[#F29A52] cursor-pointer"
+                />
+              </div>
+            </div>
+
+            {/* Background Music Settings */}
+            <div className="glass-surface rounded-3xl p-5 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="font-display text-2xl tracking-wider">BACKGROUND MUSIC</h3>
+                  <p className="text-xs opacity-80">
+                    Rises the Moon – Liana Flores (Instrumental • Lalai 2%, Maksimum 5%)
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const clampedVol = audioManager.clampBgmVolume(draft.bgmVolume);
+                      audioManager.updateSettings({
+                        bgmEnabled: true,
+                        bgmVolume: clampedVol,
+                      });
+                      setDraft((prev) => ({ ...prev, bgmEnabled: true, bgmVolume: clampedVol }));
+                      audioManager.previewBackgroundMusicInSettings();
+                    }}
+                    className="quest-btn glass-pill px-3 py-2 rounded-xl text-xs font-bold cursor-pointer"
+                  >
+                    TEST MUSIC
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      audioManager.stopBackgroundMusic();
+                    }}
+                    className="quest-btn glass-pill px-3 py-2 rounded-xl text-xs font-bold cursor-pointer"
+                  >
+                    STOP MUSIC
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const nextEnabled = !draft.bgmEnabled;
+                      setDraft((prev) => ({ ...prev, bgmEnabled: nextEnabled }));
+                      if (!nextEnabled) {
+                        audioManager.stopBackgroundMusic();
+                      }
+                    }}
+                    className={`px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer ${
+                      draft.bgmEnabled
+                        ? 'bg-emerald-500/25 text-emerald-950 border border-emerald-600/40'
+                        : 'bg-black/10 opacity-75'
+                    }`}
+                  >
+                    {draft.bgmEnabled ? 'ON' : 'OFF'}
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-xs font-bold mb-1.5">
+                  <span>BGM VOLUME (0% – 5%)</span>
+                  <span>
+                    {Math.round(draft.bgmVolume * 100)}% ({draft.bgmVolume.toFixed(2)})
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="0.05"
+                  step="0.005"
+                  value={Math.min(0.05, Math.max(0, draft.bgmVolume))}
+                  onChange={(e) => {
+                    const nextVol = audioManager.clampBgmVolume(Number(e.target.value));
+                    setDraft((prev) => ({ ...prev, bgmVolume: nextVol }));
+                    if (audioManager.bgmAudio && !audioManager.bgmAudio.paused && !audioManager.prayerPlaying) {
+                      audioManager.bgmAudio.volume = nextVol;
+                    }
+                  }}
+                  className="w-full accent-[#D96C32] cursor-pointer"
+                />
+              </div>
+            </div>
+
+            {/* Save & Reset Actions */}
+            <div className="flex flex-col sm:flex-row gap-3 justify-end">
+              <button
+                type="button"
+                onClick={() => {
+                  audioManager.playClickSFX();
+                  setConfirmResetOpen(true);
+                }}
+                className="quest-btn glass-pill px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer"
+              >
+                Reset Tetapan
+              </button>
+
+              <button
+                type="button"
+                onClick={handleApplyAndSave}
+                className={`quest-btn px-7 py-3 rounded-2xl text-xs sm:text-sm font-extrabold uppercase tracking-wider cursor-pointer ${
+                  isClear
+                    ? 'bg-[#3157D5] text-white'
+                    : isClay
+                    ? 'bg-[#A8BFA8] text-[#364433]'
+                    : 'bg-gradient-to-r from-[#FF963D] to-[#F47B35] text-[#FFF2E3]'
+                }`}
+              >
+                Simpan Tetapan
+              </button>
+            </div>
+
+            {confirmResetOpen && (
+              <div
+                role="dialog"
+                aria-modal="true"
+                className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/50 backdrop-blur-sm"
+              >
+                <div className="glass-surface w-full max-w-sm rounded-3xl p-6 text-center space-y-5">
+                  <h4
+                    style={{ color: 'var(--text-title)' }}
+                    className="font-display text-3xl tracking-wider"
+                  >
+                    RESET TETAPAN?
+                  </h4>
+                  <p className="text-sm font-medium">
+                    Adakah anda pasti mahu mengembalikan semua tetapan ke nilai lalai (BGM 8%)?
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        audioManager.playClickSFX();
+                        setConfirmResetOpen(false);
+                      }}
+                      className="quest-btn glass-pill flex-1 py-3 rounded-2xl text-xs font-extrabold uppercase tracking-wider cursor-pointer"
+                    >
+                      BATAL
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleConfirmReset}
+                      className={`quest-btn flex-1 py-3 rounded-2xl text-xs font-extrabold uppercase tracking-wider cursor-pointer ${
+                        isClear
+                          ? 'bg-[#3157D5] text-white'
+                          : isClay
+                          ? 'bg-[#A8BFA8] text-[#364433]'
+                          : 'bg-gradient-to-r from-[#FF963D] to-[#F47B35] text-[#FFF2E3]'
+                      }`}
+                    >
+                      YA, RESET
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    };
+
+    const QuitConfirmationModal = ({ isOpen, onConfirmQuit, onCancelQuit, themeId }) => {
+      if (!isOpen) return null;
+
+      const isClear = themeId === 'CLEAR';
+      const isClay = themeId === 'CLAY';
+
+      return (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/50 backdrop-blur-sm"
+        >
+          <div className="glass-surface w-full max-w-sm rounded-3xl p-6 text-center space-y-5">
+            <div className="glass-pill w-12 h-12 rounded-2xl mx-auto flex items-center justify-center">
+              <Icons.Quit className="w-6 h-6" />
+            </div>
+
+            <div>
+              <h3
+                style={{ color: 'var(--text-title)' }}
+                className="font-display text-3xl tracking-wider"
+              >
+                KELUAR PERMAINAN?
+              </h3>
+              <p className="text-sm font-medium mt-1.5">
+                Adakah anda pasti mahu keluar?
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  audioManager.playClickSFX();
+                  onCancelQuit();
+                }}
+                className="quest-btn glass-pill flex-1 py-3 rounded-2xl text-xs font-extrabold uppercase tracking-wider cursor-pointer"
+              >
+                BATAL
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  audioManager.playClickSFX();
+                  onConfirmQuit();
+                }}
+                className={`quest-btn flex-1 py-3 rounded-2xl text-xs font-extrabold uppercase tracking-wider cursor-pointer ${
+                  isClear
+                    ? 'bg-[#3157D5] text-white'
+                    : isClay
+                    ? 'bg-[#A8BFA8] text-[#364433]'
+                    : 'bg-gradient-to-r from-[#FF963D] to-[#F47B35] text-[#FFF2E3]'
+                }`}
+              >
+                YA, KELUAR
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    /* =======================================================================
+       6. ROOT APP COMPONENT (STATE, LOCALSTORAGE & SCREEN ORCHESTRATION)
+       ======================================================================= */
+    const App = () => {
+      // Safe LocalStorage helper
+      const readStorage = (key, fallback) => {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      };
+
+      const writeStorage = (key, value) => {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {}
+      };
+
+      const [playerName, setPlayerName] = useState(() =>
+        readStorage(STORAGE_KEYS.PLAYER_NAME, '')
+      );
+      const [screen, setScreen] = useState(() => {
+        const activeUser = readStorage(STORAGE_KEYS.ACTIVE_SESSION_USER, '');
+        return activeUser ? 'MAIN_MENU' : 'LOGIN';
+      });
+      const [points, setPoints] = useState(() =>
+        readStorage(STORAGE_KEYS.POINTS, 0)
+      );
+      const [progress, setProgress] = useState(() =>
+        readStorage(STORAGE_KEYS.PROGRESS, {
+          quizzesCompleted: 0,
+          totalCorrect: 0,
+          lastScore: 0,
+        })
+      );
+      const [activeTheme, setActiveTheme] = useState(() =>
+        readStorage(STORAGE_KEYS.ACTIVE_THEME, 'GLASS')
+      );
+      const [unlockedThemes, setUnlockedThemes] = useState(() =>
+        readStorage(STORAGE_KEYS.UNLOCKED_THEMES, ['GLASS'])
+      );
+      const [settings, setSettings] = useState(() => ({
+        ...DEFAULT_SETTINGS,
+        ...readStorage(STORAGE_KEYS.SETTINGS, DEFAULT_SETTINGS),
+      }));
+      const [leaderboard, setLeaderboard] = useState(() =>
+        readStorage(STORAGE_KEYS.LEADERBOARD, [])
+      );
+      const [quitModalOpen, setQuitModalOpen] = useState(false);
+      const [audioError, setAudioError] = useState(null);
+
+      // Listen for audio errors from CentralAudioManager
+      useEffect(() => {
+        return audioManager.onAudioError((msg) => setAudioError(msg));
+      }, []);
+
+      // Sync settings with AudioManager & LocalStorage
+      useEffect(() => {
+        audioManager.updateSettings(settings);
+        writeStorage(STORAGE_KEYS.SETTINGS, settings);
+      }, [settings]);
+
+      // Sync screen with AudioManager BGM rules
+      useEffect(() => {
+        audioManager.setScreen(screen);
+      }, [screen]);
+
+      // Persist core player data
+      useEffect(() => {
+        writeStorage(STORAGE_KEYS.POINTS, points);
+      }, [points]);
+
+      useEffect(() => {
+        writeStorage(STORAGE_KEYS.PROGRESS, progress);
+      }, [progress]);
+
+      useEffect(() => {
+        writeStorage(STORAGE_KEYS.ACTIVE_THEME, activeTheme);
+      }, [activeTheme]);
+
+      useEffect(() => {
+        writeStorage(STORAGE_KEYS.UNLOCKED_THEMES, unlockedThemes);
+      }, [unlockedThemes]);
+
+      useEffect(() => {
+        writeStorage(STORAGE_KEYS.LEADERBOARD, leaderboard);
+      }, [leaderboard]);
+
+      const upsertLeaderboardEntry = useCallback((name, newTotalPoints) => {
+        if (!name) return;
+        setLeaderboard((prev) => {
+          const existingIdx = prev.findIndex(
+            (item) => item.name.toLowerCase() === name.toLowerCase()
+          );
+          let updated;
+          if (existingIdx >= 0) {
+            updated = [...prev];
+            updated[existingIdx] = {
+              ...updated[existingIdx],
+              name,
+              points: Math.max(updated[existingIdx].points, newTotalPoints),
+              updatedAt: Date.now(),
+            };
+          } else {
+            updated = [
+              ...prev,
+              { name, points: newTotalPoints, updatedAt: Date.now() },
+            ];
+          }
+          return updated.sort((a, b) => b.points - a.points);
+        });
+      }, []);
+
+      const handleLoginSuccess = (name) => {
+        setPlayerName(name);
+        writeStorage(STORAGE_KEYS.PLAYER_NAME, name);
+        writeStorage(STORAGE_KEYS.ACTIVE_SESSION_USER, name);
+        upsertLeaderboardEntry(name, points);
+        setScreen('MAIN_MENU');
+        // Explicitly start BGM after entering Main Menu
+        setTimeout(() => {
+          audioManager.playBackgroundMusic();
+        }, 60);
+      };
+
+      const handleAwardPoints = useCallback(
+        (delta) => {
+          setPoints((prev) => {
+            const next = prev + delta;
+            if (playerName) {
+              upsertLeaderboardEntry(playerName, next);
+            }
+            return next;
+          });
+        },
+        [playerName, upsertLeaderboardEntry]
+      );
+
+      const handleRecordQuizResult = useCallback(
+        ({ score, correctCount }) => {
+          setProgress((prev) => ({
+            quizzesCompleted: prev.quizzesCompleted + 1,
+            totalCorrect: prev.totalCorrect + correctCount,
+            lastScore: score,
+          }));
+          if (playerName) {
+            upsertLeaderboardEntry(playerName, points);
+          }
+        },
+        [playerName, points, upsertLeaderboardEntry]
+      );
+
+      const handleUnlockTheme = (themeId, price) => {
+        if (unlockedThemes.includes(themeId)) return;
+        setPoints((prev) => Math.max(0, prev - price));
+        setUnlockedThemes((prev) => [...prev, themeId]);
+      };
+
+      const handleApplyTheme = (themeId) => {
+        if (unlockedThemes.includes(themeId)) {
+          setActiveTheme(themeId);
+        }
+      };
+
+      const handleConfirmQuit = () => {
+        // Persist all data without deleting earned points, unlocked themes, settings, or leaderboard
+        writeStorage(STORAGE_KEYS.PLAYER_NAME, playerName);
+        writeStorage(STORAGE_KEYS.POINTS, points);
+        writeStorage(STORAGE_KEYS.PROGRESS, progress);
+        writeStorage(STORAGE_KEYS.ACTIVE_THEME, activeTheme);
+        writeStorage(STORAGE_KEYS.UNLOCKED_THEMES, unlockedThemes);
+        writeStorage(STORAGE_KEYS.SETTINGS, settings);
+        if (playerName) {
+          upsertLeaderboardEntry(playerName, points);
+        }
+
+        // Stop all audio & clear active session login
+        audioManager.stopAllAudio();
+        writeStorage(STORAGE_KEYS.ACTIVE_SESSION_USER, '');
+        setQuitModalOpen(false);
+        setScreen('LOGIN');
+      };
+
+      const currentThemeSpec = THEMES[activeTheme] || THEMES.GLASS;
+
+      // Optional resolution frame styling
+      const resolutionFrameStyle = useMemo(() => {
+        const scaleFactor = (settings.uiScale || 100) / 100;
+        const base = {
+          zoom: scaleFactor !== 1 ? scaleFactor : undefined,
+        };
+        if (settings.resolution === '1280x720') {
+          return { ...base, maxWidth: '1280px', margin: '0 auto' };
+        }
+        if (settings.resolution === '1366x768') {
+          return { ...base, maxWidth: '1366px', margin: '0 auto' };
+        }
+        if (settings.resolution === '1920x1080') {
+          return { ...base, maxWidth: '1920px', margin: '0 auto' };
+        }
+        return base;
+      }, [settings.resolution, settings.uiScale]);
+
+      return (
+        <div
+          className={`${currentThemeSpec.cssClass} min-h-[100svh] w-full overflow-x-hidden relative transition-colors duration-300`}
+          style={{
+            background: 'transparent',
+            color: 'var(--text-main)',
+          }}
+        >
+          {/* Main Active Content Container */}
+          <main style={resolutionFrameStyle} className="relative z-10 w-full">
+            {(() => {
+              switch (screen) {
+                case 'LOGIN':
+                  return (
+                    <LoginScreen
+                      initialName={playerName}
+                      onLoginSuccess={handleLoginSuccess}
+                      themeId={activeTheme}
+                    />
+                  );
+                case 'MAIN_MENU':
+                  return (
+                    <MainMenuScreen
+                      playerName={playerName}
+                      points={points}
+                      themeId={activeTheme}
+                      onNavigate={(target) => setScreen(target)}
+                      onOpenQuitModal={() => setQuitModalOpen(true)}
+                    />
+                  );
+                case 'QUIZ':
+                  return (
+                    <QuizScreen
+                      playerName={playerName}
+                      points={points}
+                      themeId={activeTheme}
+                      audioError={audioError}
+                      onAwardPoints={handleAwardPoints}
+                      onRecordQuizResult={handleRecordQuizResult}
+                      onBackToMenu={() => setScreen('MAIN_MENU')}
+                    />
+                  );
+                case 'REVIEW':
+                  return (
+                    <ReviewScreen
+                      playerName={playerName}
+                      points={points}
+                      themeId={activeTheme}
+                      audioError={audioError}
+                      onBackToMenu={() => setScreen('MAIN_MENU')}
+                    />
+                  );
+                case 'LEADERBOARD':
+                  return (
+                    <LeaderboardScreen
+                      playerName={playerName}
+                      points={points}
+                      entries={leaderboard}
+                      themeId={activeTheme}
+                      onBackToMenu={() => setScreen('MAIN_MENU')}
+                    />
+                  );
+                case 'THEME_STORE':
+                  return (
+                    <ThemeStoreScreen
+                      playerName={playerName}
+                      points={points}
+                      activeThemeId={activeTheme}
+                      unlockedThemes={unlockedThemes}
+                      onUnlockTheme={handleUnlockTheme}
+                      onApplyTheme={handleApplyTheme}
+                      onBackToMenu={() => setScreen('MAIN_MENU')}
+                    />
+                  );
+                case 'SETTINGS':
+                  return (
+                    <SettingsScreen
+                      playerName={playerName}
+                      points={points}
+                      settings={settings}
+                      themeId={activeTheme}
+                      onSaveSettings={(nextSettings) => setSettings(nextSettings)}
+                      onResetSettings={() => setSettings(DEFAULT_SETTINGS)}
+                      onBackToMenu={() => setScreen('MAIN_MENU')}
+                    />
+                  );
+                default:
+                  return (
+                    <MainMenuScreen
+                      playerName={playerName}
+                      points={points}
+                      themeId={activeTheme}
+                      onNavigate={(target) => setScreen(target)}
+                      onOpenQuitModal={() => setQuitModalOpen(true)}
+                    />
+                  );
+              }
+            })()}
+          </main>
+
+          {/* Quit Confirmation Modal */}
+          <QuitConfirmationModal
+            isOpen={quitModalOpen}
+            onConfirmQuit={handleConfirmQuit}
+            onCancelQuit={() => setQuitModalOpen(false)}
+            themeId={activeTheme}
+          />
+        </div>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
